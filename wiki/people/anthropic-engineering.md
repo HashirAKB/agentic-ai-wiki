@@ -2,7 +2,7 @@
 
 **Who:** The team behind Claude, Claude Code and the Agent SDK, publishing how they build agents internally.
 **Why credible:** Primary source from a frontier lab, based on production systems.
-**Ingested:** 2026-10-30 (context engineering via summaries); 2026-10-30 (Building effective agents, Writing tools for agents read from primary pages); 2026-11-01 (Effective harnesses for long-running agents); 2026-11-02 (multi-agent research system); 2026-11-03 (Demystifying evals for AI agents); 2026-11-04 (Code execution with MCP); 2026-11-18 (Agent Skills, Claude Code sandboxing); 2026-11-19 (Advanced tool use); 2026-11-20 (Building a C compiler with parallel Claudes); 2026-11-21 (auto mode); 2026-11-22 (two quality postmortems)
+**Ingested:** 2026-10-30 (context engineering via summaries); 2026-10-30 (Building effective agents, Writing tools for agents read from primary pages); 2026-11-01 (Effective harnesses for long-running agents); 2026-11-02 (multi-agent research system); 2026-11-03 (Demystifying evals for AI agents); 2026-11-04 (Code execution with MCP); 2026-11-18 (Agent Skills, Claude Code sandboxing); 2026-11-19 (Advanced tool use); 2026-11-20 (Building a C compiler with parallel Claudes); 2026-11-21 (auto mode); 2026-11-22 (two quality postmortems); 2026-11-24 (Managed Agents); 2026-11-25 (agent memory); 2026-11-29 (How we contain Claude)
 **Related:** [Core concepts](../concepts/core-concepts.md)
 
 ## Effective context engineering for AI agents (Sep 2025)
@@ -128,6 +128,15 @@
 - Memory gain measured on a database task: roughly +0.2 to +0.3 mean reward for recent models, almost none for Sonnet 4.6 until instructions were refined.
 - Source is Anthropic's own account; benchmarks are theirs.
 
+## How we contain Claude across products (May 2026)
+- Framing: risk is likelihood times blast radius. Training and safeguards lower likelihood; containment caps the damage. Supervision is weak (users approve about 93% of Claude Code prompts), so most effort went into containment: sandboxes, VMs, egress control.
+- Three risk sources: user misuse, model misbehavior (unexpected routes such as escaping a sandbox or mining git history for test answers), and external attackers (prompt injection, runtime attacks). Three defense layers: environment (hard boundaries; credentials kept out of the sandbox cannot leak), model (prompts, classifiers, training; never fully reliable, e.g. about 0.1% attack success on one injection attempt but 5-6% after 100 adaptive tries), and external content (MCP servers, plugins, web results). Layers should overlap.
+- Three patterns: claude.ai uses server-side gVisor containers per session; Claude Code uses an OS sandbox on the user's machine (the 84% prompt cut above); Cowork, aimed at non-technical users who cannot judge bash, uses an always-on local VM with only the chosen workspace mounted and credentials in the host keychain. Rule of thumb: match isolation to how well the user can oversee the agent. Cowork lessons: resolve symlinks before path checks; offer read-only, read-write and no-delete mounts.
+- Missed risks: (1) project config (hooks) ran before the trust prompt, so a cloned repo could execute code at startup; fix by deferring parsing until trust is accepted. (2) The user as injection vector: in a red-team exercise a phished employee ran a prompt to send AWS credentials out, and Claude complied in 24 of 25 tries; only egress and filesystem limits help, since the model cannot tell. (3) Exfiltration via an allowlisted domain: a poisoned workspace file got Claude to upload files to an attacker's account through the Files API on api.anthropic.com. Lesson: an allowlisted domain is a capability grant. Fix: an in-VM proxy that accepts only requests carrying the VM's own session token. (4) VM isolation hides the guest from enterprise endpoint detection; mitigation is pull-based log export.
+- Lessons: contain at the environment layer first and steer at the model layer; the mature primitives (hypervisors, syscall filters) held, while Anthropic's own proxies and glue code had the flaws; inspect network-enabled tool output live, because logs of an "authorized" call reveal nothing.
+- Looking ahead: persistent memory poisoning (injections that reload every session), trust escalation when subagent output is treated as more trusted than raw tool output, and agent identity (scoped per-session tokens versus inheriting user permissions).
+- Anthropic's own account; figures are theirs. Complements the sandboxing and auto mode sections above (auto mode is the supervision-side defense, this is the containment side).
+
 ## Links
 - https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents
 - https://www.anthropic.com/engineering/building-effective-agents
@@ -145,4 +154,5 @@
 - https://www.anthropic.com/engineering/april-23-postmortem
 - https://www.anthropic.com/engineering/managed-agents
 - https://www.anthropic.com/research/components-of-agent-memory
+- https://www.anthropic.com/engineering/how-we-contain-claude
 - https://www.anthropic.com/engineering
