@@ -24,9 +24,10 @@ Read this first. One line per page. Updated on every ingest.
 - [Lilian Weng](wiki/people/lilian-weng.md) - LLM-powered agents: planning, memory, tool use, known limits (2023 survey)
 - [Drew Breunig](wiki/people/drew-breunig.md) - four context failure modes with studies, six fixes (tool loadout, quarantine, pruning, summarization, offloading)
 - [Walden Yan / Cognition](wiki/people/walden-yan.md) - don't build multi-agents: share full context, actions carry implicit decisions, compression model
+- [Philipp Schmid](wiki/people/philipp-schmid.md) - MCP server best practices: outcomes not operations, flat arguments, instructions as context, 5-15 tools, naming, pagination, skills plus MCP
 
 ## Concepts
-- [Core concepts](wiki/concepts/core-concepts.md) - agentic engineering, context engineering, verification loops, verifiability, partial autonomy, compounding engineering, evals, agent-native surfaces, lethal trifecta, workflows vs agents, tool design, deterministic vs non-deterministic instructions, long-running agents, subagents and multi-agent systems, code execution over tool calls, skills and sandboxing, cognitive debt, harness regressions and quality monitoring, decoupled agent infrastructure, agent memory, containment and blast radius
+- [Core concepts](wiki/concepts/core-concepts.md) - agentic engineering, context engineering, verification loops, verifiability, partial autonomy, compounding engineering, evals, agent-native surfaces, lethal trifecta, workflows vs agents, tool design, deterministic vs non-deterministic instructions, long-running agents, subagents and multi-agent systems, code execution over tool calls, skills and sandboxing, cognitive debt, harness regressions and quality monitoring, decoupled agent infrastructure, agent memory, containment and blast radius, building MCP servers
 
 ## Tools radar
 - [Seen tools](radar/seen.md) - everything suggested so far

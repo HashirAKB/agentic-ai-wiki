@@ -22,7 +22,7 @@ Research one or two items per daily run, top of the list first. Mark DONE with t
 
 ## Priority 3: career and market
 15. TODO - Agentic AI hiring signals in India (Kochi, Bangalore, remote): what job descriptions ask for, take-home formats
-16. TODO - Model Context Protocol: building and shipping an MCP server well (for the bulb app)
+16. PARTIAL (2026-11-30; Anthropic MCP guide and Philipp Schmid best practices done; left: MCP spec auth docs, Cloudflare Code Mode post, testing/deploying a server) - Model Context Protocol: building and shipping an MCP server well
 
 ## Done
 - 2026-10-30 DONE - Karpathy core (X posts, blog, gist, Sequoia talk)

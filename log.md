@@ -53,3 +53,4 @@ Append-only. Newest at the bottom.
 ## [2026-11-25] ingest | Anthropic: The components of agent memory (Andrew Ng skipped, still blocked)
 ## [2026-11-29] ingest | Anthropic: How we contain Claude across products (Andrew Ng skipped, still blocked)
 ## [2026-11-29] lint | Weekly pass: all relative links resolve (CLAUDE.md example link is illustrative); no orphans; no contradictions; containment section added to core concepts; gaps: Andrew Ng still blocked, Priority 3 items (MCP server shipping, hiring signals) untouched and worth a run
+## [2026-11-30] ingest | MCP server design: Anthropic production MCP guide, Philipp Schmid best practices (Andrew Ng skipped, still blocked)

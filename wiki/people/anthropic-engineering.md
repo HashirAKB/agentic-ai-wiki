@@ -156,3 +156,4 @@
 - https://www.anthropic.com/research/components-of-agent-memory
 - https://www.anthropic.com/engineering/how-we-contain-claude
 - https://www.anthropic.com/engineering
+- https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp (MCP server guide, 2026-04-22; summarised in [core concepts](../concepts/core-concepts.md))
