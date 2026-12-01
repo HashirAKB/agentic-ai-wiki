@@ -25,6 +25,7 @@ Read this first. One line per page. Updated on every ingest.
 - [Drew Breunig](wiki/people/drew-breunig.md) - four context failure modes with studies, six fixes (tool loadout, quarantine, pruning, summarization, offloading)
 - [Walden Yan / Cognition](wiki/people/walden-yan.md) - don't build multi-agents: share full context, actions carry implicit decisions, compression model
 - [Philipp Schmid](wiki/people/philipp-schmid.md) - MCP server best practices: outcomes not operations, flat arguments, instructions as context, 5-15 tools, naming, pagination, skills plus MCP
+- [Cloudflare engineering](wiki/people/cloudflare-engineering.md) - Code Mode: agents write TypeScript against MCP, sandbox with bindings and no network, two-tool search/execute server (2,500 endpoints in ~1K tokens)
 
 ## Concepts
 - [Core concepts](wiki/concepts/core-concepts.md) - agentic engineering, context engineering, verification loops, verifiability, partial autonomy, compounding engineering, evals, agent-native surfaces, lethal trifecta, workflows vs agents, tool design, deterministic vs non-deterministic instructions, long-running agents, subagents and multi-agent systems, code execution over tool calls, skills and sandboxing, cognitive debt, harness regressions and quality monitoring, decoupled agent infrastructure, agent memory, containment and blast radius, building MCP servers
