@@ -2,7 +2,7 @@
 
 **Who:** Co-creator of Django, creator of Datasette and the `llm` CLI, prolific independent blogger on practical LLM use (simonwillison.net). Coined "prompt injection" and the "lethal trifecta" for agent security.
 **Why credible:** Builds and publishes daily, documents his real prompts and failures, discloses sponsorships.
-**Ingested:** 2026-10-30 (guide contents); 2026-10-30 (red/green TDD, first-run-the-tests, lethal trifecta read from primary pages); 2026-11-02 (subagents chapter); 2026-11-10 (linear walkthroughs); 2026-11-13 (CaMeL, design patterns); 2026-11-17 (2023 and 2024 reviews)
+**Ingested:** 2026-10-30 (guide contents); 2026-10-30 (red/green TDD, first-run-the-tests, lethal trifecta read from primary pages); 2026-11-02 (subagents chapter); 2026-11-10 (linear walkthroughs); 2026-11-13 (CaMeL, design patterns); 2026-11-17 (2023 and 2024 reviews); 2026-12-02 (how coding agents work, Git with agents, code is cheap)
 **Related:** [Core concepts](../concepts/core-concepts.md), [Karpathy](andrej-karpathy.md)
 
 ## Agentic Engineering Patterns (guide, started Feb 2026)
@@ -100,3 +100,9 @@ Sources: [Stuff we figured out about AI in 2023](https://simonwillison.net/2023/
 
 ## Still to ingest
 - Remaining guide chapters (the anti-patterns page currently shows only one anti-pattern)
+
+## Guide chapters: how agents work, Git, cheap code (ingested 2026-12-02)
+Sources: [How coding agents work](https://simonwillison.net/guides/agentic-engineering-patterns/how-coding-agents-work/), [Using Git with coding agents](https://simonwillison.net/guides/agentic-engineering-patterns/using-git-with-coding-agents/), [Writing code is cheap now](https://simonwillison.net/guides/agentic-engineering-patterns/code-is-cheap/)
+- **How agents work:** the model is stateless, so the harness resends the whole conversation each turn and cost grows with length. Cached input tokens are cheaper, so good harnesses never edit earlier context. Tools (above all shell and code execution) are what make an agent powerful. Reasoning effort should match task difficulty; it helps most for debugging. His advice: build a minimal agent loop yourself to understand it.
+- **Git with agents:** agents know Git well, so ask in plain language instead of recalling commands. Useful prompts: review recent commits at session start, untangle merge or cherry-pick messes (tests let the agent verify), recover lost work from the reflog and stashes, run `git bisect` from a bug description, squash and reword commits, and extract a module into a new repo with its history. He treats history as an edited narrative and finds model-written commit messages good.
+- **Code is cheap, good code is not:** correctness evidence, right problem, error handling, simplicity, tests, accurate docs, changeability and non-functional qualities still cost effort and stay the human's responsibility. Old "not worth the hours" instincts about refactors, docs or edge-case tests are outdated; try prompting an agent in an async session anyway, since the downside is about ten minutes and some tokens.
