@@ -56,3 +56,4 @@ Append-only. Newest at the bottom.
 ## [2026-11-30] ingest | MCP server design: Anthropic production MCP guide, Philipp Schmid best practices (Andrew Ng skipped, still blocked)
 ## [2026-12-01] ingest | Cloudflare: Code Mode and the Code Mode MCP server (Andrew Ng skipped, still blocked)
 ## [2026-12-02] ingest | Simon Willison: guide chapters on how coding agents work, Git with agents, code is cheap (Andrew Ng skipped, still blocked)
+## [2026-12-04] ingest | Simon Willison: what is agentic engineering, better code, GIF annotated prompt (Andrew Ng skipped, still blocked)
