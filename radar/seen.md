@@ -41,3 +41,20 @@
 | MCP hook onFailure block + auto mode on third-party clouds | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-11-21 | Watch |
 | ai.a1lane/a1lane | https://github.com/a1lane/a1lane-mcp | 2026-11-21 | Skip-for-now |
 | ai.a2uicatalog/docs | https://github.com/a2uicatalog/a2ui | 2026-11-21 | Watch |
+| Claude Code /claude-api harness-audit | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-05 | Try now |
+| Migrating the Messages API to Rust (production as oracle) | https://www.anthropic.com/research/migrating-api-to-rust | 2026-12-05 | Try now |
+| REVIEW.md support in /code-review | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-05 | Try now |
+| /plugin install <git address> and claude mcp add --web | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-05 | Try now |
+| Terraform provider for Claude Platform (beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-05 | Watch |
+| Managed Agents on Amazon Bedrock (beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-05 | Watch |
+| Auto mode changes (2.1.336-2.1.337) | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-05 | Watch |
+| Skills run in background + Interrupt hook event | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-05 | Watch |
+| Auto-compact near 400K on 1M models | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-05 | Watch |
+| Mods (Claude Code panes and hooks) | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-05 | Watch |
+| Anthropic channel plugins (Discord, Telegram, iMessage, fakechat) | https://github.com/anthropics/claude-plugins-official | 2026-12-05 | Watch |
+| agency.shipmate/shipready-mcp | https://github.com/Shipmate-agency/shipready-mcp | 2026-12-05 | Watch |
+| datasette-mcp 0.4 | https://simonwillison.net/2026/Nov/27/datasette-mcp/ | 2026-12-05 | Watch |
+| Code-driven AI illustrations | https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/ | 2026-12-05 | Watch |
+| Week Progress | https://simonwillison.net/2026/Nov/30/week-progress/ | 2026-12-05 | Watch |
+| Model retirements (Sonnet 4.5, Opus 4.5) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-05 | Watch |
+| File checks for Inference hooks (Enterprise) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-05 | Skip-for-now |
