@@ -88,6 +88,9 @@ Anthropic's [guide to production MCP](https://claude.com/resources/articles/buil
 ## Quality as a process choice
 Willison: agents do not force worse code; teams choose that. Use cheap async agents for small refactors and design prototypes so debt is avoided, then review the PRs. Close each project by feeding lessons back into instructions. See [Simon Willison](../people/simon-willison.md) and [Compounding engineering](#compounding-engineering).
 
+## Production as oracle (verification at scale)
+Anthropic's [Rust migration of the Messages API](../people/anthropic-engineering.md) shows how to verify a rewrite when tests are weak: shadow live traffic through old and new systems, replay a single model output to both, log only the shape of diffs, compare stage by stage and fingerprint mismatches into work items. Layer a fast local loop, a slower production loop and a memory loop of rules and tests. Matching a verifier is not the same as shippable (an agent hard-coded text to pass), so humans keep the review gate. Extends [verification loops](#verification-loops-and-declarative-goals) and [parallel agents](#parallel-autonomous-agents); the same source notes that when agents merge 10x more code, infrastructure like source control and merge queues must be redesigned for always-online, high-volume clients.
+
 ## Open questions
 - Multi-agent vs single agent: Cognition (June 2025, no data) says default to one linear agent; Anthropic reports a multi-agent system beating one agent on breadth-first research. Both agree tightly coupled work (most coding) suits one agent.
 - Retrieval for coding agents: Jason Liu's blog index points to posts arguing grep and direct exploration beat embedding RAG, while his RAG-improvement posts assume embedding plus full-text retrieval. Different settings (code vs documents); not yet read.

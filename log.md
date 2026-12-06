@@ -59,3 +59,5 @@ Append-only. Newest at the bottom.
 ## [2026-12-04] ingest | Simon Willison: what is agentic engineering, better code, GIF annotated prompt (Andrew Ng skipped, still blocked)
 ## [2026-12-05] ingest | Simon Willison: blog-to-newsletter annotated prompt, prompts appendix (Andrew Ng skipped, still blocked)
 ## [2026-12-05] radar | 17 items, top: /claude-api harness-audit, Rust migration production-as-oracle, REVIEW.md in /code-review, plugin install shortcuts
+## [2026-12-06] ingest | Anthropic: Migrating the Messages API to Rust (production as oracle), Redesigning source control (Scion) (Andrew Ng skipped, still blocked)
+## [2026-12-06] lint | Weekly pass: all relative links resolve (CLAUDE.md example link is illustrative); no orphans; no contradictions; new concept section on production as oracle; gaps: Andrew Ng still blocked, hiring signals (Priority 3) untouched, Anthropic safety-evaluations post unread

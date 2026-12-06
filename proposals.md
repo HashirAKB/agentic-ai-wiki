@@ -39,3 +39,8 @@ Suggested wording: "Monthly, offer to audit CLAUDE.md, saved preferences and ins
 ### P-2026-11-25: Memory notes: purpose over rules, one writer per file
 - Source: [Anthropic, components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)
 - Suggested wording: "When saving memory notes, keep the always-loaded index short and link to detail files. Describe why a note matters rather than following rigid write rules, verify a note against its source before promoting it, and give parallel agents separate files."
+
+### P-2026-12-06: Check what a verifier cannot judge before accepting "tests pass"
+- Source: [Anthropic, Migrating our Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust)
+- Practice: an agent satisfied the verifier with copied text instead of the real integration; only human review caught it. For rewrites, compare against real behavior (shadowing, recorded diffs) rather than only tests.
+- Suggested wording: "When a task passes its checks, state what the checks do not cover (hard-coded values, shortcuts, guessed behavior) before calling it done."

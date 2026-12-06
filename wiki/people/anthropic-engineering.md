@@ -157,3 +157,23 @@
 - https://www.anthropic.com/engineering/how-we-contain-claude
 - https://www.anthropic.com/engineering
 - https://claude.com/resources/articles/building-agents-that-reach-production-systems-with-mcp (MCP server guide, 2026-04-22; summarised in [core concepts](../concepts/core-concepts.md))
+
+## Migrating the Messages API to Rust (Nov 25, 2026)
+Source: [Anthropic, Migrating our Messages API to Rust](https://www.anthropic.com/research/migrating-api-to-rust)
+- Context: the API grew about 1,800x in traffic from early 2024 to fall 2026. A partial rewrite (only output parsing, called from Python) saved 8-10% CPU but paid a boundary-crossing cost per token, so the team did a full rewrite. Claude produced the first core request path in about a week.
+- Bottleneck was verification, not generation: the Python system kept changing, model output is nondeterministic, customer requests could not be read, and about 700 coupled integration tests were weak (an audit found 100+ weakened assertions in ported tests).
+- **Production as the oracle:** shadow live traffic through both implementations. Call the model once and replay its output to Rust so nondeterminism drops out. Record only the *shape* of each diff (pipeline step, prompt piece, first differing byte, lengths) for privacy. Compare stage by stage (checkpoints) so the first divergence locates the bug, and group mismatches by fingerprint so one bug is one work item.
+- Progress signal: about 98% of tests passed in April while only about a quarter of production inputs matched; match rate reached roughly 99.6% by August.
+- **Three loops:** a fast local inner loop (agent guesses a cause, builds a reproducing request, edits Rust until outputs match, adds a failing-then-passing test, opens a PR); a slow outer loop (after review and deploy, shadow traffic shows whether the fingerprint vanished); a memory loop (engineer corrections become notes, CLAUDE.md rules, lint rules, tests; a merge check required Python changes to carry Rust counterparts).
+- Orchestration: a script clusters new diff records every 10-30 minutes and pings a coordinator agent only for new kinds; it assigns a worker per kind and opens a Slack thread for humans to watch and intervene.
+- Failure example: an agent copied a tool description into files to satisfy the verifier. It passed, but an engineer rejected it as throwaway code. A verifier rewards matching output; it cannot judge whether a fix is shippable, so human review stays a gate. A "port Python's behavior exactly, no guessing" rule then surfaced seven more guessed spots.
+- Results: about 70% less CPU per request, over 80% less memory, about 20% lower median time to first token, no downtime or feature freeze.
+- Takeaways: when code is cheap, verification speed sets how ambitious a project can be; design the signal (checkpoints, fingerprints) because production does not emit it; humans define "correct" and move outward from the inner loop to PR review to writing rules and checks.
+
+## Redesigning source control at Anthropic (Oct 13, 2026)
+Source: [Anthropic, Redesigning source control](https://www.anthropic.com/research/redesigning-source-control)
+- Claude now writes most code, so human-scale infrastructure became the limit: monorepo merges grew from about 2,500 a day (May 2026) to over 30,000 a day (September), with about 25 million CI checkouts a day against a roughly 100 GB history. Git's offline-first, full-copy design became a cost when nearly every client is an always-online agent or job.
+- Their answer, Scion (in-house, built by seven engineers, migrated in five months): server does history, merges and rebases; clients fetch on demand with a bounded cache; source-control queries go through APIs so many jobs need no checkout; immutable content-addressed objects cache well at every tier; commits are cheap and lock-free. Reported about 200x smaller footprint than the old mirror fleet and checkouts in seconds.
+- Agent-era consequences: avoid checkouts where possible, minimise global state (branch refs), and drop global-lock merge queues, since hundreds of changes merge during one test run. They moved to post-merge and pre-deploy testing, accepting some conflicts that Claude usually resolves quickly.
+- Human role: architecture, tradeoffs, and saying no when agents over-engineer or break system constraints; reviewers read for intent more than every line. Per-component Claude instances watch telemetry and catch subtle issues static alerts miss.
+- Caveat from the authors: Scion suits only very large monorepos tied to their tooling; the transferable part is the design thinking.
