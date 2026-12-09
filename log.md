@@ -62,3 +62,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-06] ingest | Anthropic: Migrating the Messages API to Rust (production as oracle), Redesigning source control (Scion) (Andrew Ng skipped, still blocked)
 ## [2026-12-06] lint | Weekly pass: all relative links resolve (CLAUDE.md example link is illustrative); no orphans; no contradictions; new concept section on production as oracle; gaps: Andrew Ng still blocked, hiring signals (Priority 3) untouched, Anthropic safety-evaluations post unread
 ## [2026-12-07] ingest | Anthropic: Building strong safety evaluations (Andrew Ng skipped, still blocked)
+## [2026-12-09] ingest | Addy Osmani: Software Factories (light vs dark), Practical Loop Engineering (Andrew Ng skipped, still blocked)
