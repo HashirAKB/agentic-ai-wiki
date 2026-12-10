@@ -63,6 +63,9 @@ The AI engineer builds products on existing models; the job centres on owning da
 ## Production patterns for LLM features
 Beyond the model call: hybrid keyword plus embedding retrieval, caching on safe keys rather than semantic similarity, deterministic guardrails before LLM-based ones, UX that makes errors cheap to dismiss, and feedback signals feeding evals. LLM judges show position, length and self-preference biases, so pair them with human review. Source: [Eugene Yan](../people/eugene-yan.md).
 
+
+From the 2024 co-authored lessons post ([Eugene Yan](../people/eugene-yan.md)): the system around the model is the product (evals, guardrails, caching, feedback flywheel); pin model versions and shadow-run newer ones, since migrations can silently drop accuracy; prefer deterministic workflows because per-step errors compound; do prompting, evals and data before any fine-tuning.
+
 ## Owning the outer loop
 Agents run the inner loop (investigate, implement, verify); humans own the boundary where output reaches production: quality checks installed up front, a human verdict on the evidence, and someone answerable for the change. Delegation has costs: accepting output unexamined, eroding understanding, and attention that does not parallelize. Keep expertise alive by predicting solutions, reading diffs and asking the agent why. Audit agent config monthly: prune rules the model can infer, test removal against a real task, move hard constraints into hooks and tests. Source: [Addy Osmani](../people/addy-osmani.md).
 

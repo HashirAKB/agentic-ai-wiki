@@ -16,7 +16,7 @@ Read this first. One line per page. Updated on every ingest.
 - [Boris Cherny](wiki/people/boris-cherny.md) - Claude Code: parallel sessions, plan first, shared CLAUDE.md, compounding engineering, slash commands, verification subagents, official best-practices docs (hooks vs CLAUDE.md, pass/fail checks, interview-to-spec)
 - [swyx](wiki/people/swyx.md) - AI engineer role definition: product-focused, prompt-first, owns data and evals
 - [Chip Huyen](wiki/people/chip-huyen.md) - agents: tool types, plan-then-execute, reflection, failure modes, how to evaluate agents
-- [Eugene Yan](wiki/people/eugene-yan.md) - seven patterns for LLM systems: evals, RAG, fine-tuning, caching, guardrails, defensive UX, user feedback
+- [Eugene Yan](wiki/people/eugene-yan.md) - seven patterns for LLM systems: evals, RAG, fine-tuning, caching, guardrails, defensive UX, user feedback, applied-llms.org lessons (prompting, hybrid retrieval, judges, pin versions, no GPUs before PMF)
 - [Harrison Chase / LangChain](wiki/people/harrison-chase.md) - context engineering for agents: write, select, compress, isolate; context failure modes; trace before tuning
 - [Addy Osmani](wiki/people/addy-osmani.md) - owning the outer loop (quality, verdict, answerability), monthly audit of agent files, agentic skill decay, software factories (light vs dark, comprehension debt), practical loop engineering (goal/loop, maker vs checker)
 - [Jason Liu](wiki/people/jason-liu.md) - systematically improving RAG (synthetic data, query segmentation, specific feedback), six RAG evals

@@ -2,7 +2,7 @@
 
 **Who:** Applied ML/LLM engineer and writer on recommender systems and LLM products.
 **Why credible:** Writes from production experience; his posts are widely used as practical references for shipping LLM features.
-**Ingested:** 2026-11-06 (Patterns for Building LLM-based Systems & Products)
+**Ingested:** 2026-11-06 (Patterns for Building LLM-based Systems & Products); 2026-12-10 (What We've Learned From A Year of Building with LLMs)
 **Related:** [Core concepts](../concepts/core-concepts.md), [Hamel Husain](hamel-husain.md), [Chip Huyen](chip-huyen.md)
 
 ## Key practices (Patterns for LLM-based systems)
@@ -15,8 +15,21 @@ Source: https://eugeneyan.com/writing/llm-patterns/
 - **Defensive UX:** plan for mistakes. Set expectations, make AI output easy to dismiss, show sources, and prefer constrained interfaces over open chat.
 - **User feedback:** collect explicit (thumbs, regenerate) and implicit (accepted or edited suggestions, usage trends) signals as the data flywheel for evals and tuning.
 
+## Key practices (What We've Learned From A Year of Building with LLMs)
+Source: https://applied-llms.org/ (June 2024; co-authors Eugene Yan, Bryan Bischof, Charles Frye, [Hamel Husain](hamel-husain.md), [Jason Liu](jason-liu.md), Shreya Shankar)
+- **Prompting:** use at least five n-shot examples drawn from the production distribution; keep each prompt to one job and eval it separately; structure input and output (XML for Claude, Markdown/JSON for GPT); read the fully assembled context on a blank page to spot duplication and contradiction.
+- **Retrieval:** BM25 is a strong baseline, so go hybrid with embeddings. Prefer RAG over fine-tuning for new knowledge (cheaper to update, bad documents can be removed). Long context does not remove the need for RAG (cost, distractors, weak reasoning on huge inputs).
+- **Workflows:** prefer deterministic multi-step flows over open agents, since per-step failure compounds. Caching is underrated and vetted cached answers reduce risk.
+- **Evals:** start with assertion-style unit tests from real production samples. LLM judges work if pairwise, position-swapped, tie-allowing and length-controlled; one team's judge agreement with humans went from 68% to 94% over three iterations. Humans should do binary or pairwise labels (about $3.50 per pairwise unit vs $25 for writing supervised data). Use an "intern test": could a capable intern do the task from the same context?
+- **Guardrails:** hallucination has a 5-10% baseline and is hard to push under 2%; combine upstream chain-of-thought with downstream factual-consistency checks.
+- **Operations:** review inputs and outputs daily; check dev/prod skew; pin model versions and shadow-run newer ones (one team lost 10% intent accuracy migrating models); use the smallest model that works.
+- **Strategy:** no GPUs before product-market fit; the system (evals, guardrails, caching, feedback flywheel) is the product, not the model; do not build generic features you can buy; cost of fixed capability falls fast, so design for cheaper future models.
+- **Team:** process over tools; teach everyone prompt basics; evals and data skills often need ML-engineer expertise, so "AI engineering is all you need" is too simple.
+- Only the first ~100k characters (through the Strategy section) were read.
+
 ## Open questions
 - The post dates from 2023, before agents were mainstream; check which patterns carry over to tool-using agents.
+- The 2024 lessons favor deterministic workflows over agents; later sources ([Anthropic](anthropic-engineering.md) long-running harnesses, [Karpathy](andrej-karpathy.md)) lean further into autonomous agents. Both agree on evals and verification.
 
 ## Still to ingest
-- Applied LLMs lessons ("What We've Learned"), eval and LLM-as-judge posts, product evals.
+- Eval and LLM-as-judge posts, product evals; last ~6k chars of the lessons post.
