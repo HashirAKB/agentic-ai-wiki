@@ -36,6 +36,10 @@ Suggested wording: "Monthly, offer to audit CLAUDE.md, saved preferences and ins
 
 ## Pending
 
+### P-2026-12-12: Re-inject key rules after compaction with a hook
+- Source: [Claude Code hooks guide](https://code.claude.com/docs/en/hooks-guide)
+- Suggested wording: "For long sessions, propose a `SessionStart` hook with a `compact` matcher that echoes the few conventions that must survive compaction (test command, package manager, current task), and a Stop hook with a `stop_hook_active` guard if a hard completion gate is wanted."
+
 ### P-2026-11-25: Memory notes: purpose over rules, one writer per file
 - Source: [Anthropic, components of agent memory](https://www.anthropic.com/research/components-of-agent-memory)
 - Suggested wording: "When saving memory notes, keep the always-loaded index short and link to detail files. Describe why a note matters rather than following rigid write rules, verify a note against its source before promoting it, and give parallel agents separate files."

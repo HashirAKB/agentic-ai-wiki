@@ -65,3 +65,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-09] ingest | Addy Osmani: Software Factories (light vs dark), Practical Loop Engineering (Andrew Ng skipped, still blocked)
 ## [2026-12-10] ingest | Eugene Yan et al.: What We've Learned From A Year of Building with LLMs (Andrew Ng skipped, still blocked)
 ## [2026-12-11] ingest | Jason Liu: grep vs embeddings for coding agents (Augment talk, Cline discussion) (Andrew Ng skipped, still blocked)
+## [2026-12-12] ingest | Claude Code docs: hooks guide and subagents (Boris Cherny page) (Andrew Ng skipped, still blocked)
