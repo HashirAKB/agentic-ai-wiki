@@ -58,3 +58,15 @@
 | Week Progress | https://simonwillison.net/2026/Nov/30/week-progress/ | 2026-12-05 | Watch |
 | Model retirements (Sonnet 4.5, Opus 4.5) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-05 | Watch |
 | File checks for Inference hooks (Enterprise) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-05 | Skip-for-now |
+| Resume workflows with p in /workflows | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-12 | Try now |
+| Async tools (Messages API, Managed Agents beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-12 | Try now |
+| Richer Claude Code OpenTelemetry spans (2.1.345-346) | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-12 | Try now |
+| Sandbox credential hiding + allowNewRepositories | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-12 | Try now |
+| Managed Agents custom tool permission policies | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-12 | Try now |
+| LLM UI Smells audit prompt | https://simonwillison.net/2026/Dec/7/llm-ui-smells/ | 2026-12-12 | Try now |
+| Reference Memory MCP server | https://github.com/modelcontextprotocol/servers | 2026-12-12 | Watch |
+| Reference Filesystem MCP server | https://github.com/modelcontextprotocol/servers | 2026-12-12 | Watch |
+| Claude Code 2.1.339/2.1.345 quality-of-life changes | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-12 | Watch |
+| Platform admin betas (batch tracing, session polling, grants) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-12 | Watch |
+| datasette-llama-server | https://simonwillison.net/2026/Dec/9/datasette-llama-server/ | 2026-12-12 | Watch |
+| ad.apogee/apogee and ad.spiral/spiral | https://github.com/ApogeeGIT/apogee-mcp | 2026-12-12 | Skip-for-now |
