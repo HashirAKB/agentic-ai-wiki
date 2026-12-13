@@ -67,3 +67,5 @@ Append-only. Newest at the bottom.
 ## [2026-12-11] ingest | Jason Liu: grep vs embeddings for coding agents (Augment talk, Cline discussion) (Andrew Ng skipped, still blocked)
 ## [2026-12-12] ingest | Claude Code docs: hooks guide and subagents (Boris Cherny page) (Andrew Ng skipped, still blocked)
 ## [2026-12-12] radar | 11 items, top: workflow resume, async tools, richer OTel spans
+## [2026-12-13] ingest | Claude Code docs: skills and /goal (Boris Cherny page) (Andrew Ng skipped, still blocked)
+## [2026-12-13] lint | Weekly pass: all relative links resolve (checked below); no orphans; no contradictions; gaps: Andrew Ng still blocked, hiring signals (Priority 3) untouched

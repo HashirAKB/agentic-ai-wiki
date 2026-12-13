@@ -36,6 +36,10 @@ Suggested wording: "Monthly, offer to audit CLAUDE.md, saved preferences and ins
 
 ## Pending
 
+### P-2026-12-13: Write /goal conditions that the transcript can prove
+- Source: [Claude Code /goal docs](https://code.claude.com/docs/en/goal)
+- Suggested wording: "For long autonomous tasks, propose a /goal condition with one measurable end state, the exact check command, constraints on what must not change, and a turn limit. The evaluator only sees the conversation, so have me print the check output."
+
 ### P-2026-12-12: Re-inject key rules after compaction with a hook
 - Source: [Claude Code hooks guide](https://code.claude.com/docs/en/hooks-guide)
 - Suggested wording: "For long sessions, propose a `SessionStart` hook with a `compact` matcher that echoes the few conventions that must survive compaction (test command, package manager, current task), and a Stop hook with a `stop_hook_active` guard if a hard completion gate is wanted."

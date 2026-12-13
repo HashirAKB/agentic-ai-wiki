@@ -37,6 +37,15 @@ Sources: [Automate actions with hooks](https://code.claude.com/docs/en/hooks-gui
 - **Subagent design:** only `name` and `description` are required; the description drives delegation, so make it specific and short. Give minimum tools. Listing `Bash` does not make an agent read-only; use deny rules or a PreToolUse hook, and pair a hook filter with real least-privilege (e.g. a read-only DB user). Restate critical CLAUDE.md rules in the delegation prompt. Route cheap read-heavy work to a small model.
 - **Pitfalls:** unknown frontmatter fields are silently ignored (typos go unnoticed), plugin subagents drop hooks and permission settings, nesting depth and concurrency are capped, and many detailed subagent results still eat the parent's context.
 
+## Skills and /goal docs (2026-12-13)
+Sources: [Skills](https://code.claude.com/docs/en/skills), [/goal](https://code.claude.com/docs/en/goal). Team docs, not Boris personally.
+- **When to write a skill:** when you keep pasting the same checklist, or a CLAUDE.md section has turned into a procedure. The body loads only on use, but once loaded it stays in context, so keep it lean (under about 500 lines) and push detail into reference files and scripts (scripts run without loading).
+- **Description is the key field:** it decides auto-loading. Put the main use case first; the listing truncates at 1,536 characters. Unknown frontmatter fields are ignored silently and a YAML parse failure loads the skill with no fields, so a non-triggering skill usually has a frontmatter bug.
+- **Invocation control:** `disable-model-invocation: true` for side-effect workflows (deploy, commit); `user-invocable: false` for background knowledge. `allowed-tools` grants last for the invoking turn only.
+- **Dynamic context and forking:** shell injection runs before the model sees the skill (a failing command aborts it, so add a fallback); `context: fork` runs it in a subagent that cannot see the conversation, so only for self-contained tasks.
+- **Evaluate skills:** triggering only proves it was found. Compare realistic prompts in fresh sessions with and without the skill. Periodically prune unused skills, since each costs context.
+- **/goal:** a session-scoped Stop hook. After each turn a small fast model judges the condition against the transcript only (it runs no commands), so write conditions Claude's output can prove: one measurable end state, a stated check, constraints (e.g. no other test file modified), and a bound such as "or stop after 20 turns". Verdicts: not met (keep going), met, impossible. Goals clear on errors you must fix (auth, credits, context overflow). Evaluation is deferred while background work runs. Pair with auto mode to remove per-tool prompts; evaluator tokens are billed extra. Works with `claude -p`.
+
 ## Links
 - https://code.claude.com/docs/en/best-practices
 - https://x.com/bcherny/status/2017742741636321619
@@ -44,4 +53,4 @@ Sources: [Automate actions with hooks](https://code.claude.com/docs/en/hooks-gui
 
 ## Still to ingest
 - Original X threads in full (X blocks fetching; use thread mirrors); his talk on mastering Claude Code
-- Docs pages on skills and `/goal` (hooks and subagents done 2026-12-12)
+- Docs on skills, `/goal`, hooks and subagents all done; remaining: plugins docs
