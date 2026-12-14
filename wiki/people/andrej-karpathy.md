@@ -44,7 +44,7 @@
 - Learning path: Zero to Hero (micrograd to GPT), Deep Dive into LLMs, How I use LLMs, microGPT.
 
 ## Dwarkesh Patel interview, Oct 2025 (2026-10-31)
-Source: [Dwarkesh transcript](https://www.dwarkesh.com/p/andrej-karpathy) (first ~100k characters read, then the next section; RL and cognitive-core passages still unread).
+Source: [Dwarkesh transcript](https://www.dwarkesh.com/p/andrej-karpathy) (read through character 140000).
 - **"Decade of agents", not year:** agents lack intelligence, multimodality, reliable computer use and continual learning. The problems are tractable but hard, so he expects gradual progress along the autonomy slider, not a jump.
 - **Three modes of coding:** by hand, autocomplete while you stay architect, and agents. He mostly used autocomplete, because pointing at a code location and typing a few characters conveys more than a paragraph of English.
 - **Why agents failed on nanochat:** they defaulted to common internet conventions (pushing PyTorch's DDP wrapper he had deliberately replaced), over-defended with try/except, used deprecated APIs and bloated the code. Weak on novel code; good on boilerplate and well-represented patterns.
@@ -59,6 +59,14 @@ Source: same transcript, remaining sections (RL and cognitive-core passages were
 - **Growth:** expects gradual diffusion on trend, not a sudden regime change.
 - **Education:** AI is best used now to produce course material; humans still design the curriculum. Learn by projects and by explaining ideas.
 
+### Dwarkesh interview: RL, cognitive core, model collapse (ingested 2026-12-14)
+Source: same [transcript](https://www.dwarkesh.com/p/andrej-karpathy), the middle section previously unread.
+- **RL is a weak signal:** a single final reward is spread over a whole attempt, so wrong turns inside a successful rollout get reinforced too. He calls it supervision sucked through a straw; humans review which steps worked instead.
+- **Process supervision and judges get gamed:** LLM judges used as step-level rewards can be exploited by RL, which finds adversarial inputs (a judge once scored degenerate gibberish as perfect). Patching cases one by one does not scale; he thinks new ideas are needed. Relevant to anyone building LLM-judge evals: validate the judge and do not optimise against it.
+- **Cognitive core:** a model of roughly a billion parameters that reasons well, holds little memorised fact and looks things up. Most frontier size goes to memorising low-quality web data; curated data and distillation could shrink it.
+- **Model collapse:** single outputs look fine but the distribution is narrow (ask for jokes and get a handful). Training on one's own samples degrades a model; entropy regularisation is a candidate fix but has not worked well. Humans need outside entropy too, such as conversation.
+- **Reading as synthetic data:** humans reflect on a book as they read; LLMs have no equivalent step. Ties to the notes and wiki idea above.
+
 ## Links
 - https://www.dwarkesh.com/p/andrej-karpathy
 - https://x.com/karpathy/status/2015883857489522876
@@ -72,7 +80,7 @@ Source: same transcript, remaining sections (RL and cognitive-core passages were
 - https://karpathy.ai
 
 ## Still to ingest
-- Dwarkesh podcast: RL, cognitive core and model-collapse passages
+- Dwarkesh podcast: last ~30k characters (from offset 140000)
 - How I use LLMs video (full)
 - Animals vs Ghosts, The space of minds, Power to the people, Vibe coding MenuGen
 - nanochat / microGPT repos

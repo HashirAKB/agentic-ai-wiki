@@ -69,3 +69,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-12] radar | 11 items, top: workflow resume, async tools, richer OTel spans
 ## [2026-12-13] ingest | Claude Code docs: skills and /goal (Boris Cherny page) (Andrew Ng skipped, still blocked)
 ## [2026-12-13] lint | Weekly pass: all relative links resolve (checked below); no orphans; no contradictions; gaps: Andrew Ng still blocked, hiring signals (Priority 3) untouched
+## [2026-12-14] ingest | Karpathy: Dwarkesh interview RL, cognitive core, model collapse (Andrew Ng skipped, still blocked)
