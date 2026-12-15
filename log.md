@@ -70,3 +70,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-13] ingest | Claude Code docs: skills and /goal (Boris Cherny page) (Andrew Ng skipped, still blocked)
 ## [2026-12-13] lint | Weekly pass: all relative links resolve (checked below); no orphans; no contradictions; gaps: Andrew Ng still blocked, hiring signals (Priority 3) untouched
 ## [2026-12-14] ingest | Karpathy: Dwarkesh interview RL, cognitive core, model collapse (Andrew Ng skipped, still blocked)
+## [2026-12-15] ingest | Karpathy: Dwarkesh interview education and teaching section, interview now fully read (Andrew Ng skipped, still blocked)

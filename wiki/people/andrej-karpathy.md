@@ -67,6 +67,15 @@ Source: same [transcript](https://www.dwarkesh.com/p/andrej-karpathy), the middl
 - **Model collapse:** single outputs look fine but the distribution is narrow (ask for jokes and get a handful). Training on one's own samples degrades a model; entropy regularisation is a candidate fix but has not worked well. Humans need outside entropy too, such as conversation.
 - **Reading as synthetic data:** humans reflect on a book as they read; LLMs have no equivalent step. Ties to the notes and wiki idea above.
 
+### Dwarkesh interview: education and teaching (ingested 2026-12-15)
+Source: same [transcript](https://www.dwarkesh.com/p/andrej-karpathy), final section.
+- **Education as engineering:** build "ramps to knowledge" so a learner is never stuck or bored; the metric is understanding gained per unit time. AI today speeds up his course production but cannot design the curriculum; AI teaching assistants come first, AI-designed courses later.
+- **Teaching method (physics habit):** find the first-order effect, build a simple model, then add higher-order terms. micrograd (~100 lines) is backprop; the rest is efficiency. Show the problem before the solution so learners try it first; build the transformer from a bigram table in motivated steps.
+- **Curse of knowledge:** experts forget what is hard; reading beginners' real questions (e.g. their chat logs) helps. Conversational explanation often beats formal writing.
+- **Learning advice:** alternate project-driven depth with breadth on fundamentals; explain things to others to expose gaps.
+- **Post-AGI motivation:** he expects education to become like the gym, pursued for its own sake, and fears a passive outcome. Long-run human influence on technology he sees as a likely losing game.
+- Also: course LLM101N with nanochat as capstone; a two-tier model of an immersive physical institution plus a cheap digital tier with an LLM assistant.
+
 ## Links
 - https://www.dwarkesh.com/p/andrej-karpathy
 - https://x.com/karpathy/status/2015883857489522876
@@ -80,7 +89,6 @@ Source: same [transcript](https://www.dwarkesh.com/p/andrej-karpathy), the middl
 - https://karpathy.ai
 
 ## Still to ingest
-- Dwarkesh podcast: last ~30k characters (from offset 140000)
 - How I use LLMs video (full)
 - Animals vs Ghosts, The space of minds, Power to the people, Vibe coding MenuGen
 - nanochat / microGPT repos
