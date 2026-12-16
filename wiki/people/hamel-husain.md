@@ -48,9 +48,18 @@ Source: https://hamel.dev/blog/posts/field-guide/ (Mar 2025; also republished by
 - Evals drift as reviewers see more outputs, so treat criteria as living. Binary judgments plus written critiques; use critiques as few-shot examples for judges; recheck judges against human labels (one team passed 90% agreement after three rounds).
 - Roadmaps: plan around experiments, not features. Use a capability funnel (valid output up to fully solving the problem), time-box exploration with decision points, share failures, and count experiments run as the progress metric.
 
+## Evals Skills for Coding Agents (ingested 2026-12-16)
+Source: https://hamel.dev/blog/posts/evals-skills/ (Hamel Husain and Shreya Shankar, Mar 2026)
+- Packages the eval workflow above as agent skills, installed with `npx skills add https://github.com/ai-evals-course/evals-skills`. Premise: eval tools push generic off-the-shelf metrics and full automation before anyone has read the data; product evals (your pipeline, your task) differ from model benchmarks like MMLU.
+- Eight skills: an `evals-start` router; `eval-audit` (prioritized problems in an existing eval setup); `error-discovery` (build a review app, sample traces diversely, group failure modes); `generate-synthetic-data` (vary specified dimensions); `write-judge-prompt`; `validate-evaluator` (data splits, true positive/negative rates, bias correction); `evaluate-rag`; `build-review-interface`.
+- Audit pattern: one subagent per diagnostic area in parallel, then merge into one report. The authors say the audit is not complete and the skills need tuning to your domain.
+- Takeaway: the human steps (read traces, label, validate judges) stay; the skills only speed up the tooling around them. Related: [Agent Skills](../people/anthropic-engineering.md).
+
 ## Links
 - https://hamel.dev/blog/posts/llm-judge/
 - https://hamel.dev/blog/posts/field-guide/
+- https://hamel.dev/blog/posts/evals-skills/
 
 ## Still to ingest
-- Later parts of the series on error analysis and sustained improvement loops
+- Later posts listed on his blog index (Jul-Oct 2026): "Do Automated Evals Work?", "AI Product Engineering Notes", "How To Use Decision Models for Evals" (text not yet read)
+- The 2026 course FAQ revision
