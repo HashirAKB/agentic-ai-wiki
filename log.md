@@ -72,3 +72,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-14] ingest | Karpathy: Dwarkesh interview RL, cognitive core, model collapse (Andrew Ng skipped, still blocked)
 ## [2026-12-15] ingest | Karpathy: Dwarkesh interview education and teaching section, interview now fully read (Andrew Ng skipped, still blocked)
 ## [2026-12-16] ingest | Hamel Husain: Evals Skills for Coding Agents; hiring-signals scan for agentic roles in India (Andrew Ng skipped, still blocked)
+## [2026-12-17] ingest | Chip Huyen: common pitfalls in generative AI development, building a GenAI platform (Andrew Ng skipped, still blocked)
