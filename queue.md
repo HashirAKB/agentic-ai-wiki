@@ -17,7 +17,7 @@ Research one or two items per daily run, top of the list first. Mark DONE with t
 10. PARTIAL (2026-11-07; Context Engineering for Agents post done; Drew Breunig and Cognition critique done 2026-11-11 as separate pages; left: his own posts/talks, later Cognition and Breunig posts) - Harrison Chase (LangChain/LangGraph)
 11. PARTIAL (2026-11-08; Own the Outer Loop, Audit your Agent files, Agentic Skill Decay done; Software Factories and Practical Loop Engineering done 2026-12-09; left: Agentic Code Quality, Agent-Era Career, Brownfield) - Addy Osmani
 12. PARTIAL (2026-11-09; Systematically Improving RAG, Only 6 RAG evals done; grep vs embeddings and Cline RAG posts done 2026-12-11; left: no multi-agents, rest of coding-agent series, Instructor, career advice) - Jason Liu
-13. PARTIAL (2026-11-09; LLM-Powered Autonomous Agents done; left: later posts) - Lilian Weng
+13. PARTIAL (2026-11-09; LLM-Powered Autonomous Agents done; harness engineering and reward hacking done 2026-12-18; left: Why We Think, hallucination, scaling laws) - Lilian Weng
 14. PARTIAL (2026-11-10; Every compound engineering guide done; left: plugin README (docs 404), Klaassen posts) - Dan Shipper / Every: compounding engineering
 
 ## Priority 3: career and market

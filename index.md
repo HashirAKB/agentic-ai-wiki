@@ -21,14 +21,14 @@ Read this first. One line per page. Updated on every ingest.
 - [Addy Osmani](wiki/people/addy-osmani.md) - owning the outer loop (quality, verdict, answerability), monthly audit of agent files, agentic skill decay, software factories (light vs dark, comprehension debt), practical loop engineering (goal/loop, maker vs checker)
 - [Jason Liu](wiki/people/jason-liu.md) - systematically improving RAG (synthetic data, query segmentation, specific feedback), six RAG evals, agentic retrieval (grep vs embeddings for coding agents)
 - [Dan Shipper / Every](wiki/people/dan-shipper.md) - compound engineering loop: plan, work, assess, compound; 80% of effort on planning and review
-- [Lilian Weng](wiki/people/lilian-weng.md) - LLM-powered agents: planning, memory, tool use, known limits (2023 survey)
+- [Lilian Weng](wiki/people/lilian-weng.md) - LLM-powered agents: planning, memory, tool use, known limits (2023 survey); harness engineering for self-improvement (guardrails, observability); reward hacking
 - [Drew Breunig](wiki/people/drew-breunig.md) - four context failure modes with studies, six fixes (tool loadout, quarantine, pruning, summarization, offloading)
 - [Walden Yan / Cognition](wiki/people/walden-yan.md) - don't build multi-agents: share full context, actions carry implicit decisions, compression model
 - [Philipp Schmid](wiki/people/philipp-schmid.md) - MCP server best practices: outcomes not operations, flat arguments, instructions as context, 5-15 tools, naming, pagination, skills plus MCP
 - [Cloudflare engineering](wiki/people/cloudflare-engineering.md) - Code Mode: agents write TypeScript against MCP, sandbox with bindings and no network, two-tool search/execute server (2,500 endpoints in ~1K tokens)
 
 ## Concepts
-- [Core concepts](wiki/concepts/core-concepts.md) - agentic retrieval, agentic engineering, context engineering, verification loops, verifiability, partial autonomy, compounding engineering, evals, agent-native surfaces, lethal trifecta, workflows vs agents, tool design, deterministic vs non-deterministic instructions, long-running agents, subagents and multi-agent systems, code execution over tool calls, skills and sandboxing, cognitive debt, harness regressions and quality monitoring, decoupled agent infrastructure, agent memory, containment and blast radius, building MCP servers, quality as a process choice, production as oracle, hiring signals for agentic roles (India sample)
+- [Core concepts](wiki/concepts/core-concepts.md) - agentic retrieval, agentic engineering, context engineering, verification loops, verifiability, partial autonomy, compounding engineering, evals, agent-native surfaces, lethal trifecta, workflows vs agents, tool design, deterministic vs non-deterministic instructions, long-running agents, subagents and multi-agent systems, code execution over tool calls, skills and sandboxing, cognitive debt, harness regressions and quality monitoring, decoupled agent infrastructure, agent memory, containment and blast radius, building MCP servers, quality as a process choice, production as oracle, hiring signals for agentic roles (India sample), self-improving harnesses and reward hacking
 
 ## Tools radar
 - [Seen tools](radar/seen.md) - everything suggested so far
