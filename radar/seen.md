@@ -70,3 +70,18 @@
 | Platform admin betas (batch tracing, session polling, grants) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-12 | Watch |
 | datasette-llama-server | https://simonwillison.net/2026/Dec/9/datasette-llama-server/ | 2026-12-12 | Watch |
 | ad.apogee/apogee and ad.spiral/spiral | https://github.com/ApogeeGIT/apogee-mcp | 2026-12-12 | Skip-for-now |
+| /code-review --stack and quieter defaults | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-19 | Try now |
+| Per-parameter deny/ask rules for MCP tools | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-19 | Try now |
+| Skills from MCP servers GA | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-19 | Try now |
+| Claude Platform built-in plugin | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-19 | Try now |
+| Rust SDK (public beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-19 | Try now |
+| OTel GA + API tracing for MCP/advisor/compaction | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-19 | Try now |
+| MCP tool images (beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-19 | Watch |
+| MCP server event subscriptions (beta) | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-19 | Watch |
+| Sandbox network prompts and ctrl+x shortcuts | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-19 | Watch |
+| Auto mode sees block rules (2.1.353) | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-19 | Watch |
+| pluginRedirects + Plugins API GA | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-19 | Watch |
+| Sign in with Claude (beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-19 | Watch |
+| datasette-agent-sandbox-sprites | https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/ | 2026-12-19 | Watch |
+| shot-scraper video | https://simonwillison.net/2026/Dec/13/shot-scraper-video/ | 2026-12-19 | Watch |
+| ai.career-co-pilot (registry new listings) | https://registry.modelcontextprotocol.io/v0/servers | 2026-12-19 | Skip-for-now |

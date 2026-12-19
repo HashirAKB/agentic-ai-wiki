@@ -75,3 +75,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-17] ingest | Chip Huyen: common pitfalls in generative AI development, building a GenAI platform (Andrew Ng skipped, still blocked)
 ## [2026-12-18] ingest | Lilian Weng: Harness Engineering for Self-Improvement, Reward Hacking in RL (Andrew Ng skipped, still blocked)
 ## [2026-12-19] ingest | swyx: The Case for AI Systems Engineering (four bounds, constraints) (Andrew Ng skipped, still blocked)
+## [2026-12-19] radar | 15 items, top: /code-review --stack, per-parameter MCP deny rules, MCP-server skills GA
