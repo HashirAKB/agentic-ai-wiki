@@ -74,3 +74,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-16] ingest | Hamel Husain: Evals Skills for Coding Agents; hiring-signals scan for agentic roles in India (Andrew Ng skipped, still blocked)
 ## [2026-12-17] ingest | Chip Huyen: common pitfalls in generative AI development, building a GenAI platform (Andrew Ng skipped, still blocked)
 ## [2026-12-18] ingest | Lilian Weng: Harness Engineering for Self-Improvement, Reward Hacking in RL (Andrew Ng skipped, still blocked)
+## [2026-12-19] ingest | swyx: The Case for AI Systems Engineering (four bounds, constraints) (Andrew Ng skipped, still blocked)

@@ -10,7 +10,7 @@ Research one or two items per daily run, top of the list first. Mark DONE with t
 5. PARTIAL (2026-11-04; "Your AI product needs evals" done; LLM-as-a-judge guide done 2026-11-12; field guide done 2026-11-15; Evals Skills done 2026-12-16; left: Jul-Oct 2026 posts) - Hamel Husain: LLM-as-judge guide, field guide to improving AI products
 
 ## Priority 2: new credible practitioners
-6. PARTIAL (2026-11-05; Rise of the AI Engineer done; left: Latent Space agent talks) - swyx (Shawn Wang)
+6. PARTIAL (2026-11-05; Rise of the AI Engineer done; AI Systems Engineering essay done 2026-12-19; left: other Latent Space agent talks) - swyx (Shawn Wang)
 7. PARTIAL (2026-11-05; agents post done; pitfalls and GenAI platform posts done 2026-12-17; left: AI Engineering book themes, eval/RAG posts) - Chip Huyen
 8. PARTIAL (2026-11-06; Patterns for LLM systems done; Applied LLMs lessons done 2026-12-10; left: eval posts) - Eugene Yan
 9. TODO (2026-11-07: X returned 402 too; 2026-11-06: deeplearning.ai returned 403 and only secondary summaries were found; try other mirrors or his talks) - Andrew Ng: agentic design patterns (reflection, tool use, planning, multi-agent)
