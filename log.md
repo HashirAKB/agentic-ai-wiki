@@ -76,3 +76,5 @@ Append-only. Newest at the bottom.
 ## [2026-12-18] ingest | Lilian Weng: Harness Engineering for Self-Improvement, Reward Hacking in RL (Andrew Ng skipped, still blocked)
 ## [2026-12-19] ingest | swyx: The Case for AI Systems Engineering (four bounds, constraints) (Andrew Ng skipped, still blocked)
 ## [2026-12-19] radar | 15 items, top: /code-review --stack, per-parameter MCP deny rules, MCP-server skills GA
+## [2026-12-20] ingest | Eugene Yan: task-specific LLM evals, evaluating LLM-evaluators (Andrew Ng skipped, still blocked)
+## [2026-12-20] lint | Weekly pass: all relative links resolve (external CHANGELOG URLs and CLAUDE.md example link excluded); no orphans; new Eugene vs Hamel judge-reliability note added under Open questions; gaps: Andrew Ng still blocked, MCP spec auth docs and Dan Shipper plugin README unread

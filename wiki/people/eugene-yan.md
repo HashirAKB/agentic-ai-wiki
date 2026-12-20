@@ -2,7 +2,7 @@
 
 **Who:** Applied ML/LLM engineer and writer on recommender systems and LLM products.
 **Why credible:** Writes from production experience; his posts are widely used as practical references for shipping LLM features.
-**Ingested:** 2026-11-06 (Patterns for Building LLM-based Systems & Products); 2026-12-10 (What We've Learned From A Year of Building with LLMs)
+**Ingested:** 2026-11-06 (Patterns for Building LLM-based Systems & Products); 2026-12-10 (What We've Learned From A Year of Building with LLMs); 2026-12-20 (task-specific evals, LLM-evaluators)
 **Related:** [Core concepts](../concepts/core-concepts.md), [Hamel Husain](hamel-husain.md), [Chip Huyen](chip-huyen.md)
 
 ## Key practices (Patterns for LLM-based systems)
@@ -27,9 +27,23 @@ Source: https://applied-llms.org/ (June 2024; co-authors Eugene Yan, Bryan Bisch
 - **Team:** process over tools; teach everyone prompt basics; evals and data skills often need ML-engineer expertise, so "AI engineering is all you need" is too simple.
 - Only the first ~100k characters (through the Strategy section) were read.
 
+## Key practices (eval posts)
+Sources: https://eugeneyan.com/writing/evals/ (Mar 2024), https://eugeneyan.com/writing/llm-evaluators/ (Aug 2024)
+- **Task-specific evals:** generic benchmarks rarely track your application. For classification and extraction use precision and recall rather than accuracy; with probabilistic outputs, plot the score distribution per class, because heavy overlap means no good production threshold exists even when ROC-AUC looks fine.
+- **Summarization:** modern models are fluent, so check factual consistency (an NLI model with the source as premise and summary as hypothesis, flagging contradictions) and relevance, plus length adherence. He finds ROUGE-style metrics and plain LLM judges unreliable here.
+- **Other checks:** chrF as a cheap translation baseline, with learned metrics (COMET) correlating better with humans; for copyright regurgitation test with passages from the middle of books, since famous openings always match.
+- **Calibrate to risk:** internal tools tolerate more error than medical or financial use; factual inconsistency of 5-10% persists even with retrieval, so guardrails are needed. Do not wait for perfection; start small and iterate on feedback.
+- **When to use an LLM judge:** when n-gram, similarity and gold-reference metrics cannot separate good open-ended answers and human labeling will not scale. Set the baseline first: LLM-human agreement should approach human-human agreement, and against a finetuned classifier the bar is higher.
+- **Scoring modes:** direct scoring for objective criteria (faithfulness, policy violations); pairwise for subjective ones (tone, persuasiveness); reference-based when gold answers exist. They are not interchangeable.
+- **Metrics:** prefer binary outputs and precision/recall; correlation can look optimistic, so use Cohen's kappa, which corrects for chance agreement.
+- **Judge weaknesses:** position bias, verbosity bias, self-preference, sensitivity to prompt wording, and missed near-truth hallucinations. Chain-of-thought and carefully chosen few-shot examples help; an ensemble of smaller judges reportedly matched humans better at about a seventh of GPT-4's cost.
+- **Finetuned judges:** strong in-distribution but poor at generalizing across scoring schemes; they behave like task-specific classifiers. In development, API judges are fine for a few hundred samples; for low-latency production guardrails, finetune a classifier or reward model bootstrapped from your labeled evals.
+- Expect criteria to drift as you grade outputs, so refine criteria and judge prompts together.
+
 ## Open questions
 - The post dates from 2023, before agents were mainstream; check which patterns carry over to tool-using agents.
 - The 2024 lessons favor deterministic workflows over agents; later sources ([Anthropic](anthropic-engineering.md) long-running harnesses, [Karpathy](andrej-karpathy.md)) lean further into autonomous agents. Both agree on evals and verification.
+- Judge reliability: Eugene finds plain LLM judges unreliable for summarization and favors NLI or finetuned classifiers, while [Hamel Husain](hamel-husain.md) makes validated LLM judges central. Common ground: validate against human labels with chance-corrected metrics.
 
 ## Still to ingest
-- Eval and LLM-as-judge posts, product evals; last ~6k chars of the lessons post.
+- Product evals and other eval posts; last ~6k chars of the lessons post.
