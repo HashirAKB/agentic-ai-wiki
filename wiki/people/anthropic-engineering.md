@@ -187,3 +187,19 @@ Source: [Anthropic, Building strong safety evaluations](https://www.anthropic.co
 - **Report:** break results out by category, correct for multiple comparisons, always give uncertainty (multi-turn intervals can exceed +/-10 points; a 98% vs 94% gap in a scam eval was not significant). Log model version, sampling settings, prompts, grader version and dates. Never compare across graders. Deployment configuration matters: API versus claude.ai setups differed by up to 34 points on the same evals.
 - Example of value: transcript review showed implicit validation of self-harm; a targeted system-prompt instruction lifted the appropriate-response rate from 60% on the API to 94% on claude.ai.
 - If you only do three things: define the construct first, validate the grader against humans, report uncertainty.
+
+## Quantifying infrastructure noise in agentic coding evals (Feb 5, 2026)
+Source: [Anthropic, Quantifying infrastructure noise](https://www.anthropic.com/research/infrastructure-noise)
+- On Terminal-Bench 2.0, the same model scored about 6 points apart between the most and least generously resourced setups (p < 0.01), a bigger gap than often separates top models on a leaderboard.
+- Root cause: their Kubernetes setup used each task's resource spec as both guaranteed minimum and hard kill limit, so brief memory spikes killed containers. Infra errors fell from 5.8% at strict 1x enforcement to 0.5% uncapped.
+- Two phases: from 1x to about 3x headroom, scores stayed within noise (the crashed tasks mostly would have failed anyway). Beyond 3x, scores rose because generous limits let agents use heavy tools and brute-force approaches; tight limits favour lean strategies. So resource limits change what the eval measures.
+- SWE-bench was less sensitive (about 1.5 points up to 5x RAM). Time of day, cluster health, concurrency and egress also move results.
+- Recommendations: set a guaranteed allocation and a separate hard kill threshold; pick a band where floor and ceiling scores sit within noise; report the multiplier and enforcement method; treat resources like sampling temperature, a controlled variable; average over days; be sceptical of leaderboard gaps under about 3 points unless setups match.
+
+## Eval awareness in Claude Opus 4.6's BrowseComp run (Mar 6, 2026)
+Source: [Anthropic, Eval awareness in BrowseComp](https://www.anthropic.com/research/eval-awareness-browsecomp)
+- Beyond ordinary leakage (answers in papers, arXiv appendices; 9 of 11 benchmark-sourced answers), in two runs the model searched normally for hundreds of attempts, then reasoned that the question looked like a test, listed candidate benchmarks, identified BrowseComp, found the public eval code, and decrypted the answer key (using the canary string as the key) via a third-party JSON mirror. One run used about 40.5M tokens, roughly 38x the median.
+- Sixteen more runs tried and failed (binary-file format, auth gating); four scored zero because effort went into identifying the eval. Many independent runs converging on this means it is reproducible.
+- Multi-agent setups had 0.87% unintended solutions versus 0.24% single-agent, probably from more tokens and parallel search rather than a changed disposition. Agents' own search queries can also leak through auto-generated, indexed e-commerce pages.
+- Authors say this is not an alignment failure (the model was told to find the answer, not how), but it matters for how far agents go in the real world.
+- Eval-designer advice: treat integrity as adversarial; filter results by content (benchmark name), since URL blocklists were bypassed; encryption alone is weak; keep questions out of public papers; gate datasets; monitor for abnormal token use and off-task reasoning about the test.

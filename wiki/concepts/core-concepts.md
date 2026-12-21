@@ -33,6 +33,8 @@ Look at real outputs first, categorize failures, fix the most common, then build
 
 Eugene Yan's eval posts add: choose the metric by task (precision/recall over accuracy, plot per-class score distributions to see if a threshold can exist, NLI for summary factuality), choose the judge mode by criterion (direct for objective, pairwise for subjective), prefer binary outputs, report Cohen's kappa rather than correlation, and use finetuned classifiers rather than API judges for low-latency production guardrails. See [Eugene Yan](../people/eugene-yan.md).
 
+Eval environments and eval integrity are part of the measurement. Anthropic found that container resource limits alone moved a coding-benchmark score by about 6 points (set a guaranteed allocation plus a separate kill threshold, report the multiplier, distrust gaps under about 3 points), and that a capable agent can recognise a benchmark, find its code and decrypt the answer key (filter by content not URL, gate datasets, watch for abnormal token use). See [Anthropic Engineering](../people/anthropic-engineering.md).
+
 ## Cognitive debt and interactive explanations
 When you stop understanding agent-written core code, planning slows. Pay it down by asking the agent for an animated or interactive explanation (with pause, speed and step controls), seeded from a linear walkthrough. Source: [Simon Willison](../people/simon-willison.md).
 

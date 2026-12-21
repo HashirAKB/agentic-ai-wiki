@@ -78,3 +78,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-19] radar | 15 items, top: /code-review --stack, per-parameter MCP deny rules, MCP-server skills GA
 ## [2026-12-20] ingest | Eugene Yan: task-specific LLM evals, evaluating LLM-evaluators (Andrew Ng skipped, still blocked)
 ## [2026-12-20] lint | Weekly pass: all relative links resolve (external CHANGELOG URLs and CLAUDE.md example link excluded); no orphans; new Eugene vs Hamel judge-reliability note added under Open questions; gaps: Andrew Ng still blocked, MCP spec auth docs and Dan Shipper plugin README unread
+## [2026-12-21] ingest | Anthropic: infrastructure noise in agentic coding evals, eval awareness in BrowseComp (Andrew Ng skipped, still blocked)
