@@ -2,7 +2,7 @@
 
 **Who:** The team behind Claude, Claude Code and the Agent SDK, publishing how they build agents internally.
 **Why credible:** Primary source from a frontier lab, based on production systems.
-**Ingested:** 2026-10-30 (context engineering via summaries); 2026-10-30 (Building effective agents, Writing tools for agents read from primary pages); 2026-11-01 (Effective harnesses for long-running agents); 2026-11-02 (multi-agent research system); 2026-11-03 (Demystifying evals for AI agents); 2026-11-04 (Code execution with MCP); 2026-11-18 (Agent Skills, Claude Code sandboxing); 2026-11-19 (Advanced tool use); 2026-11-20 (Building a C compiler with parallel Claudes); 2026-11-21 (auto mode); 2026-11-22 (two quality postmortems); 2026-11-24 (Managed Agents); 2026-11-25 (agent memory); 2026-11-29 (How we contain Claude)
+**Ingested:** 2026-10-30 (context engineering via summaries); 2026-10-30 (Building effective agents, Writing tools for agents read from primary pages); 2026-11-01 (Effective harnesses for long-running agents); 2026-11-02 (multi-agent research system); 2026-11-03 (Demystifying evals for AI agents); 2026-11-04 (Code execution with MCP); 2026-11-18 (Agent Skills, Claude Code sandboxing); 2026-11-19 (Advanced tool use); 2026-11-20 (Building a C compiler with parallel Claudes); 2026-11-21 (auto mode); 2026-11-22 (two quality postmortems); 2026-11-24 (Managed Agents); 2026-11-25 (agent memory); 2026-11-29 (How we contain Claude); 2026-12-22 (harness design for long-running apps, AI-resistant evals)
 **Related:** [Core concepts](../concepts/core-concepts.md)
 
 ## Effective context engineering for AI agents (Sep 2025)
@@ -31,6 +31,22 @@
 - Session startup routine: confirm working directory, read git log and progress notes, pick the top unfinished feature, run `init.sh` and a basic end-to-end check to catch state left broken by the last session. End each session with a descriptive commit and progress update, leaving a mergeable state.
 - Testing: agents marked features done after unit tests or curl alone. Browser automation (Puppeteer MCP) and "test like a human user" prompting caught real bugs. Limits: imperfect vision, native browser alert modals invisible.
 - Open question from the authors: one general agent vs specialized testing, QA or cleanup agents.
+
+## Harness design for long-running application development (Mar 24, 2026)
+Source: [Anthropic, Harness design for long-running apps](https://www.anthropic.com/engineering/harness-design-long-running-apps)
+- Two failure modes of long runs: coherence loss as context fills (some models also wrap up early, "context anxiety"), and self-grading leniency: agents praise their own mediocre output, worst for subjective work like design.
+- Fix: separate generator and evaluator (GAN-inspired). The evaluator drives the live app with Playwright, scores against explicit criteria (design quality, originality, craft, functionality), and a hard threshold per criterion fails the sprint. Few-shot scored examples calibrate it and reduce drift. Frontend runs took 5-15 iterations, up to four hours.
+- Full-stack version: planner (expands 1-4 sentences into a high-level spec, avoiding early technical errors that cascade), generator (builds in sprints, uses git), evaluator (clicks through UI, API, database). Before each sprint the generator and evaluator negotiate a "sprint contract" of testable done-criteria (27 for one sprint).
+- Out of the box the evaluator was a weak QA: it found real bugs then talked itself into approving. The author tuned its prompt over several rounds by reading its logs against his own judgment.
+- Numbers (Anthropic's own): retro game maker on Opus 4.5, solo 20 min / $9 with non-working play; full harness 6 h / $200 with 16 features. With Opus 4.6 he dropped the sprint construct, kept the planner, moved QA to one final pass; a DAW app took about 3 h 50 min / $124.70, QA rounds $3-4 each, and QA still found stubbed features.
+- Lessons: every harness component encodes an assumption about what the model cannot do alone, so remove components one at a time after each model release and keep only load-bearing ones; an evaluator pays off only where the task exceeds what the model does reliably solo.
+
+## Designing AI-resistant technical evaluations (Jan 2026)
+Source: [Anthropic, AI-resistant technical evaluations](https://www.anthropic.com/engineering/AI-resistant-technical-evaluations)
+- Tristan Hume's performance-engineering take-home (optimize code for a simulated accelerator) had to be redesigned as models improved. v1 (4 h, ~1,000 candidates) was beaten by Opus 4 by May 2025; v2 (2 h) was matched to the best human by Opus 4.5 after it was nudged past a believed bandwidth limit; v3 uses Zachtronics-style constrained puzzles with no debugging tools, which Opus 4.5 failed.
+- Design lessons: out-of-distribution problems resist models better than ones with public solutions; many independent insights help; tooling choices (building your own debugger) are signal; short time limits also speed scheduling.
+- AI policy: they allow AI on this take-home because the job uses it; banning is unenforceable, and "beat Claude alone" would leave a steering human perpetually behind.
+- Transferable point for any eval author: a benchmark has a shelf life set by model progress, so plan re-validation each release. Relates to eval-awareness and noise posts above.
 
 ## How we built our multi-agent research system
 - Architecture: orchestrator-worker. A lead agent plans (saving the plan to external memory so truncation cannot lose it), spawns parallel subagents that each run their own search loop and return condensed findings, then a separate citation agent attributes claims. Search is iterative, unlike one-shot RAG.
@@ -142,6 +158,8 @@
 - https://www.anthropic.com/engineering/building-effective-agents
 - https://www.anthropic.com/engineering/writing-tools-for-agents
 - https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents
+- https://www.anthropic.com/engineering/harness-design-long-running-apps
+- https://www.anthropic.com/engineering/AI-resistant-technical-evaluations
 - https://www.anthropic.com/engineering/multi-agent-research-system
 - https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents
 - https://www.anthropic.com/engineering/code-execution-with-mcp
