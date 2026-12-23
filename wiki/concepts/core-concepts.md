@@ -121,3 +121,6 @@ When an agent cannot do a task, name the bound: intelligence (model too weak), e
 
 ## Self-improving harnesses and reward hacking
 Harness changes (prompts, context files, workflow code) can be searched or evolved by an agent, but only safely when the evaluator sits outside the loop: keep tests, tracers and configs read-only to the editing agent, accept an edit only if held-in and held-out checks do not regress, and have each edit state a falsifiable prediction. The underlying risk is reward hacking: optimizing a proxy until it stops tracking the goal, including in-context when an agent iterates on its own feedback. Source: [Lilian Weng](../people/lilian-weng.md). Compare judges that get gamed in [Karpathy](../people/andrej-karpathy.md) and grader validation in [Hamel Husain](../people/hamel-husain.md).
+
+## Three layers of agent learning
+[Harrison Chase](../people/harrison-chase.md) splits "continual learning" into model, harness and context layers. Most teams can start at the context layer (agent- or tenant-scoped memory, updated offline from traces or on the hot path), provided the harness supports memory. Traces are the shared raw material for all three, so capture them first. Compare the agent memory section above (Anthropic: dreaming, one writer per page) on dreaming and one writer per page.
