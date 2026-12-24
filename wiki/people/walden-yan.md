@@ -13,5 +13,8 @@ Source: https://cognition.com/blog/dont-build-multi-agents
 - **Subagents, where they fit:** Claude Code's then-current subagents answered narrow questions without writing code, keeping investigation out of the main history.
 - Calls context engineering effectively the number one job of agent builders.
 
+## Follow-up talk (2025-09)
+In a [session with Jason Liu](https://jxnl.co/writing/2025/09/11/why-cognition-does-not-use-multi-agent-systems/) he adds: parallel agents conflict even with full context; read-only subagents are the safe form; plans cut recompression; agents should escalate and report confidence; he expects multi-agent to become viable as single agents learn to model what others know. See [Jason Liu](jason-liu.md).
+
 ## Open questions
 - Conflicts with Anthropic's multi-agent research results; see [core concepts](../concepts/core-concepts.md). The post carries no data, so the disagreement is unresolved.

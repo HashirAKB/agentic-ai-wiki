@@ -81,3 +81,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-21] ingest | Anthropic: infrastructure noise in agentic coding evals, eval awareness in BrowseComp (Andrew Ng skipped, still blocked)
 ## [2026-12-22] ingest | Anthropic: harness design for long-running apps, designing AI-resistant technical evaluations (Andrew Ng skipped, still blocked)
 ## [2026-12-23] ingest | Harrison Chase: Continual learning for AI agents, Sequoia long-horizon agents talk (Andrew Ng skipped, still blocked)
+## [2026-12-24] ingest | Addy Osmani: Agentic Code Quality; Jason Liu: Cognition no-multi-agents session (Andrew Ng skipped, still blocked)

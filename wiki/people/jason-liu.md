@@ -30,9 +30,18 @@ Sources: [Why Grep Beat Embeddings in Our SWE-Bench Agent](https://jxnl.co/writi
 - Pash (Cline) argues for direct exploration: read folders and whole files, follow imports, so reasoning keeps a coherent thread instead of disconnected snippets. He also cites index upkeep, distraction and security as RAG costs, prefers one agent over multi-agent setups, uses summaries and task handoffs for long work, and wants memory updates under user control.
 - Liu frames this as a "bitter lesson" for app builders: as models improve, remove scaffolding.
 
+### No multi-agents (session with Walden Yan)
+Source: [Why Cognition does not use multi-agent systems](https://jxnl.co/writing/2025/09/11/why-cognition-does-not-use-multi-agent-systems/) (Liu's write-up of a talk by Cognition's co-founder; details in [Walden Yan](walden-yan.md)).
+- Splitting work is a telephone game: sub-agents see only what was passed down. Even with full history, parallel agents cannot coordinate and make conflicting implicit decisions (style, APIs, duplicate code).
+- Linear pipelines avoid conflicts but overflow context on long tasks; compression needs careful engineering (Cognition trained a model for it).
+- Read-only subagents (Claude Code, OpenCode) are the safe pattern; edit-apply splits (Cursor, Windsurf style) are fragile when instructions lack precision.
+- Collaboration needs agents to model what others know, which current LLMs do poorly; expected to improve as single agents improve.
+- Useful agent skills: knowing when to escalate, reporting confidence, concise communication. Plans reduce repeated recompression. Design for caching, tag code modules for evals, prefer general tools like a shell.
+- Review: send screenshots of visual changes so reviewers judge relevance before reading code.
+
 ## Open questions
 - Evidence for "grep beats embeddings" is anecdotal and tied to code and SWE-Bench (which Flaherty calls somewhat artificial, with small repos). Cline is a vendor competing with RAG-based tools, and Pash concedes RAG can cut token cost. Treat it as strong for code agents, not a universal result for RAG.
 - Pash's single-agent stance overlaps with the subagent disagreement in core concepts (see [Walden Yan](walden-yan.md) vs Anthropic's multi-agent research system).
 
 ## Still to ingest
-- RAG series index, "No multi-agents", "AI from the trenches", Instructor docs, career advice.
+- RAG series index, "AI from the trenches", Instructor docs, career advice.

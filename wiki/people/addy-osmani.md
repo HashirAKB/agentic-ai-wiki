@@ -41,12 +41,22 @@
 - Pitfalls: vague goals, delegating judgment instead of tasks, spinning on the same command (stop at a third identical attempt), sensitive areas (auth, finance) needing close review.
 - Start with any manual check you do every morning. He applies scheduled triage to a repo with 80-90 PRs a day.
 
+### Agentic Code Quality
+Source: [Agentic Code Quality](https://www.oreilly.com/radar/agentic-code-quality/) (O'Reilly Radar republication of his Elevate post; the original date is shown inconsistently across sources, Aug vs Oct 2026).
+- Review worked when people could read most of what shipped. Agents write faster than anyone can read, so quality comes from constraints around the agent: harness, environment, tooling.
+- Whether you can skip reading depends on stakes. Prototypes and throwaway scripts tolerate little review; as stakes rise, something must check every change, and if not a human reading diffs, it must be the constraints.
+- Quality is multidimensional (correctness, maintainability, performance, security, comprehensibility); give each its own check: unit/property/acceptance tests, mutation testing, types, complexity and readability metrics, linter-enforced architecture rules, late security scans.
+- Place constraints across the lifecycle: before work (shape the task), during (feedback as the agent goes), at the production boundary (can it ship). Apply back-pressure early; CI should not be the first place problems surface.
+- Route human attention to taste, intent and architecture, pulled in when guardrails break; manual checks inside a machine-speed pipeline slow it down.
+- Volume rule: when changes outpace verification, scale verification, slow generation, or (worst) lower the bar.
+- Failures give clear, actionable messages so agents and people do not diagnose from scratch. The team is the final constraint and stays accountable.
+
 ### Other posts seen by title only (to read)
-Agentic Code Quality; Earning taste and judgment; The Agent-Era Career; Brownfield Agentic Engineering. Index: [RSS feed](https://addyosmani.com/rss.xml).
+Earning taste and judgment; The Agent-Era Career; Brownfield Agentic Engineering. Index: [RSS feed](https://addyosmani.com/rss.xml).
 
 ## Open questions
 - His skill-audit advice (remove rules, test without them) sits alongside his own large Agent Skills repo; his stance is that installing and keeping are separate decisions, not that skills are bad.
 - Search results gave conflicting employer info (Google vs Anthropic); his own site is taken as current.
 
 ## Still to ingest
-- Agentic Code Quality, Agent-Era Career, Brownfield, Loop Engineering (June 2026), Agent Skills repo README.
+- Agent-Era Career, Brownfield, Loop Engineering (June 2026), Agent Skills repo README.
