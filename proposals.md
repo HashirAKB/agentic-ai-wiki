@@ -36,6 +36,10 @@ Suggested wording: "Monthly, offer to audit CLAUDE.md, saved preferences and ins
 
 ## Pending
 
+### P-2026-12-25: Audit MCP servers for token audience and scope hygiene
+- Source: [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
+- Suggested wording: "When I build or review a remote MCP server, check: tokens validated for this server's audience, no token passthrough, minimal scopes with step-up challenges, state handles bound to the verified user, and SSRF blocking on any client-side URL fetch."
+
 ### P-2026-12-13: Write /goal conditions that the transcript can prove
 - Source: [Claude Code /goal docs](https://code.claude.com/docs/en/goal)
 - Suggested wording: "For long autonomous tasks, propose a /goal condition with one measurable end state, the exact check command, constraints on what must not change, and a turn limit. The evaluator only sees the conversation, so have me print the check output."

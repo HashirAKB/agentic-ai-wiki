@@ -22,7 +22,7 @@ Research one or two items per daily run, top of the list first. Mark DONE with t
 
 ## Priority 3: career and market
 15. PARTIAL (2026-12-16; first sample of ~10 Bangalore postings done; left: remote/Kochi roles, take-home formats) - Agentic AI hiring signals in India (Kochi, Bangalore, remote): what job descriptions ask for, take-home formats
-16. PARTIAL (2026-11-30; Anthropic MCP guide and Philipp Schmid best practices done; Cloudflare Code Mode posts done 2026-12-01; left: MCP spec auth docs, testing/deploying a server) - Model Context Protocol: building and shipping an MCP server well
+16. PARTIAL (2026-11-30; Anthropic MCP guide and Philipp Schmid best practices done; Cloudflare Code Mode posts done 2026-12-01; MCP spec auth and security best practices done 2026-12-25; left: testing/deploying a server, MCP tasks/extensions) - Model Context Protocol: building and shipping an MCP server well
 
 ## Done
 - 2026-10-30 DONE - Karpathy core (X posts, blog, gist, Sequoia talk)
