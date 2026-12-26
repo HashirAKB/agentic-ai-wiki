@@ -85,3 +85,12 @@
 | datasette-agent-sandbox-sprites | https://simonwillison.net/2026/Dec/15/datasette-agent-sandbox-sprites/ | 2026-12-19 | Watch |
 | shot-scraper video | https://simonwillison.net/2026/Dec/13/shot-scraper-video/ | 2026-12-19 | Watch |
 | ai.career-co-pilot (registry new listings) | https://registry.modelcontextprotocol.io/v0/servers | 2026-12-19 | Skip-for-now |
+| Claude Opus 5.6 and Sonnet 5.6 | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-26 | Try now |
+| /doctor prompt-audit memory check + MEMORY.md size warning | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-26 | Try now |
+| sandbox.filesystem.ask | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-26 | Try now |
+| Resumable Messages (beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-26 | Watch |
+| Connector file transfers | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2026-12-26 | Watch |
+| Thinking titles (beta) | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-26 | Watch |
+| llm-anthropic 0.32 | https://simonwillison.net/2026/Dec/22/llm-anthropic/ | 2026-12-26 | Watch |
+| Datasette OpenTelemetry traces | https://simonwillison.net/2026/Dec/22/opentelemetry-traces/ | 2026-12-26 | Watch |
+| Claude Tag API bundle management | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-26 | Skip-for-now |

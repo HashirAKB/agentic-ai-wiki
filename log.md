@@ -84,3 +84,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-24] ingest | Addy Osmani: Agentic Code Quality; Jason Liu: Cognition no-multi-agents session (Andrew Ng skipped, still blocked)
 ## [2026-12-25] ingest | MCP spec: authorization flow and security best practices (new page mcp-project; Andrew Ng skipped, still blocked)
 ## [2026-12-26] ingest | Every: compound-engineering plugin README (Andrew Ng skipped, still blocked)
+## [2026-12-26] radar | 9 items, top: Opus 5.6/Sonnet 5.6, /doctor prompt-audit memory check, sandbox.filesystem.ask
