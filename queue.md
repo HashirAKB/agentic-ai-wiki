@@ -18,7 +18,7 @@ Research one or two items per daily run, top of the list first. Mark DONE with t
 11. PARTIAL (2026-11-08; Own the Outer Loop, Audit your Agent files, Agentic Skill Decay done; Software Factories and Practical Loop Engineering done 2026-12-09; Agentic Code Quality done 2026-12-24; left: Agent-Era Career, Brownfield) - Addy Osmani
 12. PARTIAL (2026-11-09; Systematically Improving RAG, Only 6 RAG evals done; grep vs embeddings and Cline RAG posts done 2026-12-11; no multi-agents session done 2026-12-24; left: rest of coding-agent series, Instructor, career advice) - Jason Liu
 13. PARTIAL (2026-11-09; LLM-Powered Autonomous Agents done; harness engineering and reward hacking done 2026-12-18; left: Why We Think, hallucination, scaling laws) - Lilian Weng
-14. PARTIAL (2026-11-10; Every compound engineering guide done; left: plugin README (docs 404), Klaassen posts) - Dan Shipper / Every: compounding engineering
+14. PARTIAL (2026-11-10; Every compound engineering guide done; plugin README done 2026-12-26; left: Klaassen posts, AI & I episodes) - Dan Shipper / Every: compounding engineering
 
 ## Priority 3: career and market
 15. PARTIAL (2026-12-16; first sample of ~10 Bangalore postings done; left: remote/Kochi roles, take-home formats) - Agentic AI hiring signals in India (Kochi, Bangalore, remote): what job descriptions ask for, take-home formats
