@@ -2,7 +2,7 @@
 
 **Who:** the maintainers of the open MCP specification and its documentation at modelcontextprotocol.io.
 **Why credible:** primary, normative source for how MCP auth and security must work. Caveat: it is a draft/versioned spec (2026-07-28 revision), so details change; re-check before shipping.
-**Ingested:** 2026-12-25 (Authorization spec, Security Best Practices)
+**Ingested:** 2026-12-25 (Authorization spec, Security Best Practices); 2026-12-27 (Inspector, debugging guide)
 **Related:** [Philipp Schmid](philipp-schmid.md), [Cloudflare engineering](cloudflare-engineering.md), [Anthropic Engineering](anthropic-engineering.md), [Core concepts](../concepts/core-concepts.md)
 
 ## Authorization spec (HTTP transports only)
@@ -27,6 +27,16 @@ Source: https://modelcontextprotocol.io/docs/tutorials/security/security_best_pr
 - **Authorization URL validation:** only allow http(s) (http only for loopback), reject `javascript:`, `file:` and similar, and never open URLs through a shell. In proxy architectures, XSS can escalate to command execution through stdio spawning.
 - **Localhost redirect impersonation:** a metadata document proves a domain, not which local process owns a localhost port; authorization servers should warn and show the redirect host.
 - **Scope minimization:** start with a low-risk baseline, elevate through targeted challenges, avoid wildcard or omnibus scopes and publishing every scope in `scopes_supported`, log elevation events.
+
+## Testing and debugging a server
+Sources: [Inspector](https://modelcontextprotocol.io/docs/tools/inspector), [debugging guide](https://modelcontextprotocol.io/docs/2026-07-28/tools/debugging.md), [CLI client](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/cli.md), [load testing](https://modelcontextprotocol.io/docs/2026-07-28/tools/inspector/load-testing.md)
+- **Inspector is the first stop.** One package, three clients on a shared core: web UI (richest), CLI (CI, pipelines, coding agents), TUI. Iterate against it during development, then test in the real client, since config changes and server code changes both need a client restart.
+- **Logging rules:** a stdio server must never write to stdout (it corrupts the protocol); log to stderr. HTTP servers get no stderr capture, so use your own aggregation or OpenTelemetry. Protocol-level log notifications are deprecated as of 2026-07-28. Log startup, resource access, tool runs, errors, timings; sanitize secrets.
+- **Common stdio failures:** the client's working directory may be undefined, so use absolute paths; servers inherit only a few env vars, so pass others through an `env` key.
+- **Connection debugging (new protocol era):** call `server/discover` to see supported versions; every request needs protocol version and client capabilities in `_meta`, else error -32602; a missing capability gives -32021.
+- **CLI as an agent-friendly verifier:** one request per run, `--format json` on stdout, a one-line JSON error envelope on stderr, and stable exit codes (3 auth, 4 unreachable, 5 tool error or not found, 6 schema portability, 10 load breach, 14 stdio server never started). `isError: true` results exit non-zero, so `&&` chains stop. `--stored-auth-only` is the CI-safe auth flag. `tools/list --strict` gates tool-schema portability.
+- **Load testing built in:** concurrency, rate, warm-up, stepped or ramped stages, weighted scenarios across tools, resources and prompts, varied arguments (`{{seq}}`, `{{rand:1-50}}`) so caches do not flatter results. Thresholds (error rate, p50/p95/p99, throughput) or a saved baseline with a regression budget fail the job with exit 10. Closed-loop rate runs drop slots when the server is slow and can look healthy; open-loop mode times calls from their scheduled start to show queueing. Latency of failed calls is reported separately so fast failures cannot hide slowness.
+- **Safe output:** the CLI neutralizes control characters in server text so a server cannot rewrite the terminal. The Inspector stores OAuth tokens in the OS keychain, or unencrypted in `~/.mcp-inspector/secrets.json` on headless machines.
 
 ## Open questions
 - The spec says clients with no scope guidance should request all of `scopes_supported`, while the security page says to start minimal. The two are reconciled only by servers keeping `scopes_supported` to a minimal baseline; real servers may not.

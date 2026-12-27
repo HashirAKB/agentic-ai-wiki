@@ -85,3 +85,5 @@ Append-only. Newest at the bottom.
 ## [2026-12-25] ingest | MCP spec: authorization flow and security best practices (new page mcp-project; Andrew Ng skipped, still blocked)
 ## [2026-12-26] ingest | Every: compound-engineering plugin README (Andrew Ng skipped, still blocked)
 ## [2026-12-26] radar | 9 items, top: Opus 5.6/Sonnet 5.6, /doctor prompt-audit memory check, sandbox.filesystem.ask
+## [2026-12-27] ingest | MCP docs: Inspector, debugging guide, CLI exit codes, load testing (Hamel skipped: blog index returned redirect; Andrew Ng skipped, still blocked)
+## [2026-12-27] lint | Weekly pass: all relative links resolve (CLAUDE.md example link excluded); no orphans; no contradictions; gaps: Andrew Ng still blocked, Hamel Jul-Oct 2026 posts need a working index URL, MCP deployment docs unread
