@@ -2,7 +2,7 @@
 
 **Who:** the maintainers of the open MCP specification and its documentation at modelcontextprotocol.io.
 **Why credible:** primary, normative source for how MCP auth and security must work. Caveat: it is a draft/versioned spec (2026-07-28 revision), so details change; re-check before shipping.
-**Ingested:** 2026-12-25 (Authorization spec, Security Best Practices); 2026-12-27 (Inspector, debugging guide)
+**Ingested:** 2026-12-25 (Authorization spec, Security Best Practices); 2026-12-27 (Inspector, debugging guide); 2026-12-28 (build-a-server guide)
 **Related:** [Philipp Schmid](philipp-schmid.md), [Cloudflare engineering](cloudflare-engineering.md), [Anthropic Engineering](anthropic-engineering.md), [Core concepts](../concepts/core-concepts.md)
 
 ## Authorization spec (HTTP transports only)
@@ -37,6 +37,17 @@ Sources: [Inspector](https://modelcontextprotocol.io/docs/tools/inspector), [deb
 - **CLI as an agent-friendly verifier:** one request per run, `--format json` on stdout, a one-line JSON error envelope on stderr, and stable exit codes (3 auth, 4 unreachable, 5 tool error or not found, 6 schema portability, 10 load breach, 14 stdio server never started). `isError: true` results exit non-zero, so `&&` chains stop. `--stored-auth-only` is the CI-safe auth flag. `tools/list --strict` gates tool-schema portability.
 - **Load testing built in:** concurrency, rate, warm-up, stepped or ramped stages, weighted scenarios across tools, resources and prompts, varied arguments (`{{seq}}`, `{{rand:1-50}}`) so caches do not flatter results. Thresholds (error rate, p50/p95/p99, throughput) or a saved baseline with a regression budget fail the job with exit 10. Closed-loop rate runs drop slots when the server is slow and can look healthy; open-loop mode times calls from their scheduled start to show queueing. Latency of failed calls is reported separately so fast failures cannot hide slowness.
 - **Safe output:** the CLI neutralizes control characters in server text so a server cannot rewrite the terminal. The Inspector stores OAuth tokens in the OS keychain, or unencrypted in `~/.mcp-inspector/secrets.json` on headless machines.
+
+## Building and shipping a server
+Source: [build-a-server guide](https://modelcontextprotocol.io/docs/develop/build-server) (first ~100k of ~107k characters read)
+- **Support both protocol eras.** The TypeScript `serveStdio` helper negotiates the revision per client, so one server serves 2026-07-28 clients and older `initialize` clients. Wiring the transport by hand compiles but serves only the older era. The Java and Kotlin samples still use 2025-11-25, so new-only clients cannot connect to them.
+- **Build servers from a factory.** The helper may build a server more than once (including a throwaway `server/discover` probe), so each call must return a fresh instance.
+- **Test both eras in CI** with the Inspector CLI (`--protocol-era modern` and `legacy`, `--method tools/list`).
+- **Never write to stdout on stdio servers**; log to stderr or a file, and check the logging library's defaults. HTTP servers may log to stdout.
+- **Tool hygiene:** set the four annotation hints, but treat them as hints a host should trust only from trusted servers; validate inputs in the schema; return both text content and structured content (older clients accept only an object at the top level of an output schema, so wrap lists); report failures as tool errors so the model sees them; keep responses short.
+- **Outbound calls:** descriptive User-Agent, timeouts (samples use 30s), and handle explicit nulls from upstream APIs (a default for a missing key does not fire on null).
+- **Client config:** absolute paths, full launcher path if the host cannot find it, build before configuring, restart the host after edits.
+- The guide says little about remote hosting; deployment of HTTP servers is still unread.
 
 ## Open questions
 - The spec says clients with no scope guidance should request all of `scopes_supported`, while the security page says to start minimal. The two are reconciled only by servers keeping `scopes_supported` to a minimal baseline; real servers may not.
