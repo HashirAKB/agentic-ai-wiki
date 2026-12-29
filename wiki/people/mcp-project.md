@@ -49,5 +49,18 @@ Source: [build-a-server guide](https://modelcontextprotocol.io/docs/develop/buil
 - **Client config:** absolute paths, full launcher path if the host cannot find it, build before configuring, restart the host after edits.
 - The guide says little about remote hosting; deployment of HTTP servers is still unread.
 
+## Architecture and the Tasks extension (2026-07-28 era)
+Sources: [architecture overview](https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture.md), [Tasks extension overview](https://modelcontextprotocol.io/extensions/tasks/overview.md). The remote-connection guide ([connect to remote servers](https://modelcontextprotocol.io/docs/develop/connect-remote-servers)) is user-facing and thin: verify a server before connecting, review requested permissions, enable only the tools you need, prune unused connectors.
+- **Stateless protocol.** Every request carries protocol version, client capabilities and (normally) client identity in `_meta`, so a server infers nothing from earlier requests. `server/discover` is mandatory for servers to implement but optional for clients to call; its response is cacheable (`ttlMs`, `cacheScope`). An unsupported version returns an error listing supported ones, and the client retries.
+- **Opt-in change notifications.** A client opens a long-lived `subscriptions/listen` stream naming the events it wants; the server acknowledges the subset it will honor. Delivery is best effort, so clients should still poll to stay fresh.
+- **Deprecated as of 2026-07-28:** roots (pass paths through tool parameters or config), sampling (call the LLM provider directly; no replacement), and protocol logging (stderr or OpenTelemetry). Elicitation stays, delivered through a multi round-trip request pattern.
+- **Federating many servers:** clients should use progressive tool discovery instead of loading every tool upfront.
+- **Tasks extension** (`io.modelcontextprotocol/tasks`), for work too slow to block on (CI, batch jobs, approvals, wrapped job APIs):
+  - Both sides opt in through capabilities; a server must never return a task to a client that did not declare support. The server decides per request, so clients must handle either a normal result or a `resultType: "task"` handle.
+  - The task is durably created before the handle is sent. The client polls `tasks/get` at the suggested interval, and should persist task IDs so polling survives a crash.
+  - States: working, input_required, completed, failed, cancelled (last three terminal). Input needs surface as `inputRequests` and are answered with `tasks/update`.
+  - Cancellation is cooperative: acknowledged, not guaranteed. Push updates through `notifications/tasks` are optional.
+  - Why not just block: intermediaries time out, connections drop, and a durable ID gives progress and resumability.
+
 ## Open questions
 - The spec says clients with no scope guidance should request all of `scopes_supported`, while the security page says to start minimal. The two are reconciled only by servers keeping `scopes_supported` to a minimal baseline; real servers may not.
