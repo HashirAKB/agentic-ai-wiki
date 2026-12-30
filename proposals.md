@@ -36,6 +36,11 @@ Suggested wording: "Monthly, offer to audit CLAUDE.md, saved preferences and ins
 
 ## Pending
 
+### P-2026-12-30: Cap agent review loops and re-review diffs only
+- Source: [How the Claude Code team does code review](https://claude.dev/blog/solving-code-review-at-anthropic/)
+- Practice: when an agent author and agent reviewer iterate, cap at about three rounds, then step back and reconsider the approach; after the first passes re-review only the new diff and fix the whole bug class, not one instance.
+- Suggested wording: "When iterating on review findings, stop after three rounds and tell me if the approach should change; fix every instance of a flagged bug class."
+
 ### P-2026-12-25: Audit MCP servers for token audience and scope hygiene
 - Source: [MCP security best practices](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices)
 - Suggested wording: "When I build or review a remote MCP server, check: tokens validated for this server's audience, no token passthrough, minimal scopes with step-up challenges, state handles bound to the verified user, and SSRF blocking on any client-side URL fetch."
