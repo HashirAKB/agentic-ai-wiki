@@ -127,3 +127,11 @@ Sources: [More than just code review](https://simonwillison.net/2026/Aug/22/more
 - **Skill is instructing plus verifying:** he says reading every line is sometimes right but is not the best way to confirm a change works; other checks can reach the same goal. The note does not list them (the guide's testing chapters do: red/green TDD, manual agent testing).
 - **Review as a system:** he highlights the Claude Code team's reframing from "did a human read it?" to "what could go wrong and which check catches it", with continuous review during writing.
 - **Shared understanding (Ronacher):** teams stay aligned through friction (reading others' code, asking, coordinating). Agents let anyone change anything without talking, so the warning signal disappears and the project keeps growing while understanding drifts. He prescribes no fix; the implication is to keep shared understanding in writing and explain changes to teammates. Related to cognitive debt above.
+
+## Rewriting Bun in Rust (ingested 2026-12-31)
+Sources: [Rewriting Bun in Rust](https://simonwillison.net/2026/Jul/8/rewriting-bun-in-rust/) (his link post) and the primary [Bun writeup](https://bun.com/blog/bun-in-rust) by Jarred Sumner.
+- **His take:** the classic "never rewrite from scratch" advice assumed language choice was a one-way door; with coding agents and a strong test suite that changes. He calls it a case study in ambitious work with coordinated parallel agents.
+- **Method (from the writeup):** all-at-once mechanical port first, idiomatic refactor later; a porting guide and lifetimes table as shared context; a 3-file trial run; compiler errors fixed crate by crate; the implementer never reviews its own work (two adversarial reviewers with only the diff); no tests skipped or deleted before merge.
+- **Process over output:** conflicting git commands led to rules limiting git to committing named files; stubbed functions led to reviewer rejection rules.
+- **Scale and cost:** about 11 days, ~6,500 commits, ~64 concurrent agents, roughly $165,000 at API prices (his figure); estimated three engineer-years by hand. 19 regressions after merge, mostly look-alike code with different semantics.
+- **Open question:** the cost and a model-lab author make this hard to generalize to ordinary teams.

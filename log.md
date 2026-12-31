@@ -90,3 +90,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-28] ingest | MCP docs: build-a-server guide (protocol eras, factory, tool hygiene) (Hamel skipped: blog index still redirects; Andrew Ng skipped, still blocked)
 ## [2026-12-29] ingest | MCP docs: architecture overview (stateless protocol, deprecations), Tasks extension, remote connection guide (Hamel skipped: blog index still redirects; Andrew Ng skipped, still blocked)
 ## [2026-12-30] ingest | Simon Willison: review beyond reading lines, Claude Code team's layered code review, Ronacher's Tower Keeps Rising (Andrew Ng skipped, still blocked)
+## [2026-12-31] ingest | Simon Willison: Rewriting Bun in Rust with agents (plus Sumner's primary writeup) (Andrew Ng skipped, still blocked; Hamel blog index still redirects)

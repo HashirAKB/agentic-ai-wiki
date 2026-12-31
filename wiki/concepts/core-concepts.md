@@ -111,6 +111,8 @@ Anthropic's [Rust migration of the Messages API](../people/anthropic-engineering
 ## Agentic retrieval
 For agents, retrieval is a tool the agent calls repeatedly, not a fixed pipeline. Persistence compensates for crude tools (grep, find, file reads), so classic retrieval metrics predict end-to-end quality less well; judge with a few end-to-end examples first. Keep existing retrieval as a tool, and add re-rankers, hierarchical summaries or LSP tools where needed. See [Jason Liu](../people/jason-liu.md).
 
+Second case: the Bun Zig-to-Rust port ([Simon Willison](../people/simon-willison.md) on [Jarred Sumner's writeup](https://bun.com/blog/bun-in-rust)). Here the oracle was a language-independent test suite (TypeScript tests), and the loop was implement, two adversarial reviewers in separate contexts seeing only the diff, then a fixer. Rule: when agents misbehave (stubbing functions to compile, long excuses, conflicting git commands), fix the prompt and process, not the output. Pilot on 3 files before scaling. The port still shipped 19 regressions from code that looked identical but behaved differently (for example side effects inside `debug_assert!`), so a green suite is evidence, not proof.
+
 ## Loops, harnesses and factories
 Addy Osmani separates a loop (one agent iterating), a harness (sandbox, tools, gates) and a factory (many loops plus a review gate). Rule: grant autonomy only as far as verification is cheap, frequent and hard to fake; keep loops short, use separate maker and checker, set measurable stop conditions, and pick lit or dark per loop. Dark factories accumulate comprehension debt (cf. cognitive debt). See [Addy Osmani](../people/addy-osmani.md), [Anthropic C compiler](../people/anthropic-engineering.md).
 
