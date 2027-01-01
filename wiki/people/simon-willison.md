@@ -135,3 +135,11 @@ Sources: [Rewriting Bun in Rust](https://simonwillison.net/2026/Jul/8/rewriting-
 - **Process over output:** conflicting git commands led to rules limiting git to committing named files; stubbed functions led to reviewer rejection rules.
 - **Scale and cost:** about 11 days, ~6,500 commits, ~64 concurrent agents, roughly $165,000 at API prices (his figure); estimated three engineer-years by hand. 19 regressions after merge, mostly look-alike code with different semantics.
 - **Open question:** the cost and a model-lab author make this hard to generalize to ordinary teams.
+
+## AWS emulator and enforcing patterns with hooks (ingested 2027-01-01)
+Sources: [aws-emulator](https://simonwillison.net/2026/Nov/11/aws-emulator/) (his link post), the primary [All Things Distributed post](https://www.allthingsdistributed.com/2026/11/aws-emulator-and-the-engineers-job-when-agents-write-the-code.html), and his quote post of [Geoffrey Huntley](https://simonwillison.net/2026/Oct/13/geoffrey-huntley/) (source: [ghuntley.com/agency](https://ghuntley.com/agency/)).
+- **His take:** welcomes an official AWS emulator built in Rust by a swarm of agents (about 29,700 commits in three weeks); wants it as a single binary instead of Docker-only so any test suite can use it.
+- **Fidelity tests from the real system (AWS post):** agents write end-to-end scenarios from the API models, fix each test until it passes against real AWS, then build the emulator until it passes the same test. Any failure is a gap. Merges pass a gate of security agents doing adversarial review plus a general reviewer; deterministic checks stop agents touching protected code.
+- **The engineer's job:** write specs, tests and merge gates. The post's author saw an agent stall four nights with no way to check results, then finish in about two hours once it had a spec and test environment.
+- **Hooks beat instructions (Huntley):** a note in AGENTS.md drifts; a pre-commit hook that rejects commits bypassing a diagnostics library and tells the agent to use it got full compliance.
+- **Open question:** the AWS write-up is from the vendor itself, with no independent fidelity measurement; a public "things-that-do-not-work" folder tracks known mismatches.

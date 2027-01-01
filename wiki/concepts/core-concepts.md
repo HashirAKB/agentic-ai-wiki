@@ -108,6 +108,8 @@ Willison: agents do not force worse code; teams choose that. Use cheap async age
 ## Production as oracle (verification at scale)
 Anthropic's [Rust migration of the Messages API](../people/anthropic-engineering.md) shows how to verify a rewrite when tests are weak: shadow live traffic through old and new systems, replay a single model output to both, log only the shape of diffs, compare stage by stage and fingerprint mismatches into work items. Layer a fast local loop, a slower production loop and a memory loop of rules and tests. Matching a verifier is not the same as shippable (an agent hard-coded text to pass), so humans keep the review gate. Extends [verification loops](#verification-loops-and-declarative-goals) and [parallel agents](#parallel-autonomous-agents); the same source notes that when agents merge 10x more code, infrastructure like source control and merge queues must be redesigned for always-online, high-volume clients.
 
+Real-system oracle, second case: the AWS emulator (see [Simon Willison](../people/simon-willison.md#aws-emulator-and-enforcing-patterns-with-hooks-ingested-2027-01-01)) records real AWS behavior as tests first, then has agents build until the same tests pass. Related rule: enforce patterns with hooks that reject bad commits rather than relying on instruction files, which drift.
+
 ## Agentic retrieval
 For agents, retrieval is a tool the agent calls repeatedly, not a fixed pipeline. Persistence compensates for crude tools (grep, find, file reads), so classic retrieval metrics predict end-to-end quality less well; judge with a few end-to-end examples first. Keep existing retrieval as a tool, and add re-rankers, hierarchical summaries or LSP tools where needed. See [Jason Liu](../people/jason-liu.md).
 
