@@ -143,3 +143,12 @@ Sources: [aws-emulator](https://simonwillison.net/2026/Nov/11/aws-emulator/) (hi
 - **The engineer's job:** write specs, tests and merge gates. The post's author saw an agent stall four nights with no way to check results, then finish in about two hours once it had a spec and test environment.
 - **Hooks beat instructions (Huntley):** a note in AGENTS.md drifts; a pre-commit hook that rejects commits bypassing a diagnostics library and tells the agent to use it got full compliance.
 - **Open question:** the AWS write-up is from the vendor itself, with no independent fidelity measurement; a public "things-that-do-not-work" folder tracks known mismatches.
+
+## LLM UI smells: a reusable audit prompt (ingested 2027-01-02)
+Sources: [LLM UI Smells & How to Avoid Them](https://simonwillison.net/2026/Dec/7/llm-ui-smells/) (his link post) and the primary [gist by Taylor Finley](https://gist.github.com/birep/bb865b2799d3f86d55fde62d7911afbb).
+- **His take:** people who design with Claude start to recognize repeated tells in interfaces, just as in LLM prose. The gist is written to be pasted into an agent as an audit pass; on one of his own projects it caught an issue he had not fixed.
+- **Why slop appears (gist):** convergence on generic templates, reviewers rewarding flashy output, and internal prompt context leaking into user-facing copy.
+- **Eight smells:** decorative monospace eyebrow labels, context leakage (copy describing the stack or build), pulsing badges and fake telemetry on normal states, purple/aurora defaults, fingernail cards and nested cards, emoji and icon over-decoration, performative marketing copy, and the "tasteful AI" counter-trend look (cream, serif, terracotta). Each has a fix, and a seven-check pre-ship table gives pass conditions.
+- **Rule:** drop any visual element that does not orient the user, show state or reduce friction.
+- **Pattern:** a taste problem turned into a named checklist an agent can run as a review step, like his reusable proofreader prompt above.
+

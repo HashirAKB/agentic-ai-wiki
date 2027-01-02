@@ -133,6 +133,9 @@ The Claude Code team ([post by Osmani and colleagues](https://claude.dev/blog/so
 ## Shared understanding erodes when agents remove friction
 Armin Ronacher ([The Tower Keeps Rising](https://lucumr.pocoo.org/2026/7/13/the-tower-keeps-rising/), via [Willison](../people/simon-willison.md)): coordination friction used to force people to learn each other's code; agents let each person change anything alone, so teams lose shared understanding with no visible failure. Counter-moves implied: keep architecture and invariants written down, explain changes to teammates, use agent-generated explainers of modules (as the Claude Code team does). Related to cognitive and comprehension debt above.
 
+## Taste as an agent-run audit checklist
+Subjective quality (UI design, prose) can still be checked by an agent if someone names the failure patterns. A gist of eight LLM UI "smells" with fixes and a pre-ship table, endorsed by [Simon Willison](../people/simon-willison.md), is pasted into an agent as a review pass. Naming recurring tells turns taste into a repeatable verification step. It is a single-author checklist, untested beyond anecdote.
+
 ## Open questions
 - Evaluator subagents: Anthropic's harness post finds a separate evaluator essential on hard tasks with Opus 4.5, then reduces it to one final pass on Opus 4.6 and says it pays only beyond the model's solo ability; same "depends on the model" theme as the subagent question below.
 - Multi-agent vs single agent: Cognition (June 2025, no data) says default to one linear agent; Anthropic reports a multi-agent system beating one agent on breadth-first research. Both agree tightly coupled work (most coding) suits one agent.
