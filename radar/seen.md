@@ -94,3 +94,12 @@
 | llm-anthropic 0.32 | https://simonwillison.net/2026/Dec/22/llm-anthropic/ | 2026-12-26 | Watch |
 | Datasette OpenTelemetry traces | https://simonwillison.net/2026/Dec/22/opentelemetry-traces/ | 2026-12-26 | Watch |
 | Claude Tag API bundle management | https://platform.claude.com/docs/en/release-notes/overview | 2026-12-26 | Skip-for-now |
+| AgentsView (agentsview usage) | https://github.com/kenn-io/agentsview | 2027-01-02 | Try now |
+| Fetch reference MCP server | https://github.com/modelcontextprotocol/servers | 2027-01-02 | Try now |
+| Time reference MCP server | https://github.com/modelcontextprotocol/servers | 2027-01-02 | Watch |
+| Sequential Thinking reference MCP server | https://github.com/modelcontextprotocol/servers | 2027-01-02 | Skip-for-now |
+| unkernel / unkernel-rs | https://simonwillison.net/2026/Dec/31/unkernel/ | 2027-01-02 | Watch |
+| Datasette Edit | https://simonwillison.net/2026/Dec/23/datasette-edit/ | 2027-01-02 | Watch |
+| Subagents to keep context under ~400k (2026 in LLMs) | https://simonwillison.net/2027/Jan/1/2026-in-llms/ | 2027-01-02 | Watch |
+| Claude Code effort shortcut + resume notice (2.1.354) | https://github.com/anthropics/claude-code/blob/main/CHANGELOG.md | 2027-01-02 | Watch |
+| Claude Conjectures + mgdb connector | https://www.anthropic.com/conjectures | 2027-01-02 | Skip-for-now |

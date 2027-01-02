@@ -93,3 +93,4 @@ Append-only. Newest at the bottom.
 ## [2026-12-31] ingest | Simon Willison: Rewriting Bun in Rust with agents (plus Sumner's primary writeup) (Andrew Ng skipped, still blocked; Hamel blog index still redirects)
 ## [2027-01-01] ingest | Simon Willison: AWS emulator (fidelity tests vs real AWS), Huntley hooks-over-instructions (Andrew Ng skipped, still blocked; Hamel blog index still redirects)
 ## [2027-01-02] ingest | Simon Willison: LLM UI Smells audit prompt (Taylor Finley gist) (Andrew Ng skipped, still blocked; Hamel blog index still redirects)
+## [2027-01-02] radar | 9 items, top: AgentsView, Fetch MCP server
